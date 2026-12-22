@@ -1551,14 +1551,6 @@ void map::player_in_field( Character &you )
                     }
                 }
 
-                // After adjusting intensity, check if the fire is powerful enough to actually hurt us
-                if( cur.get_field_intensity() == 1 ) {
-                    continue; // Small piddly fire cannot hurt anything
-                }
-                if( cur.get_field_intensity() == 2 && !one_in( 10 ) ) {
-                    continue; // Active fire can barely hurt anything walking through, 10% chance
-                }
-
                 if( adjusted_intensity >= 1 ) {
                     // Burn message by intensity
                     static const std::array<std::string, 4> player_burn_msg = { {

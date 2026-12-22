@@ -20,7 +20,7 @@
     "vitamins": [ [ "calcium", "25588 mg" ], [ "meat_allergen", 1 ] ],
     "melee_damage": { "bash": 3 },
     "to_hit": { "grip": "none", "length": "short", "surface": "any", "balance": "uneven" },
-    "flags": [ "RAW", "INEDIBLE", "LUPINE", "NO_TEMP", "PUNCTURE_VEHICLE_WHEELS" ],
+    "flags": [ "RAW", "INEDIBLE", "LUPINE", "NO_TEMP", "DAMAGE_VEHICLE_WHEELS" ],
     "into": "meal_bone",
     "recipe": "meal_bone_mill_1_4"
   },
@@ -45,7 +45,7 @@
     "melee_damage": { "bash": 15 },
     "calories": 10436,
     "vitamins": [ [ "calcium", "1561750 mg" ], [ "meat_allergen", 1 ] ],
-    "flags": [ "RAW", "INEDIBLE", "NO_TEMP", "PUNCTURE_VEHICLE_WHEELS" ]
+    "flags": [ "RAW", "INEDIBLE", "NO_TEMP", "DAMAGE_VEHICLE_WHEELS" ]
   },
   {
     "type": "ITEM",
@@ -124,7 +124,7 @@
     "description": "A thin skewer carved from bone.  Sadly, it won't make squirrel on a stick taste better.",
     "category": "other",
     "material": [ "bone" ],
-    "flags": [ "TRADER_AVOID", "PUNCTURE_VEHICLE_WHEELS" ],
+    "flags": [ "TRADER_AVOID", "DAMAGE_VEHICLE_WHEELS" ],
     "weight": "10 g",
     "volume": "25 ml",
     "qualities": [ [ "COOK", 1 ] ],
@@ -139,7 +139,7 @@
     "name": { "str": "abstract skull", "//~": "NO_I18N" },
     "description": { "str": "This is a dummy item.  If you see it something went wrong.", "//~": "NO_I18N" },
     "//1": "Skulls roughly the size of an adult human's, though not necessarily human or human-like.",
-    "flags": [ "TRADER_AVOID", "PUNCTURE_VEHICLE_WHEELS", "RAW", "INEDIBLE", "NO_TEMP", "LUPINE" ],
+    "flags": [ "TRADER_AVOID", "DAMAGE_VEHICLE_WHEELS", "RAW", "INEDIBLE", "NO_TEMP", "LUPINE" ],
     "category": "other",
     "comestible_type": "FOOD",
     "weight": "1 kg",
@@ -163,7 +163,7 @@
     "description": { "str": "This is a dummy item.  If you see it something went wrong.", "//~": "NO_I18N" },
     "copy-from": "skull_abstract",
     "//1": "Animal skulls larger than a rodent but smaller than a standard dog. Tiny skulls are very unlikely to puncture vehicle tires and usually use the mill_2_1 ratio.",
-    "delete": { "flags": [ "PUNCTURE_VEHICLE_WHEELS" ] },
+    "delete": { "flags": [ "DAMAGE_VEHICLE_WHEELS" ] },
     "weight": "50 g",
     "volume": "385 ml",
     "longest_side": "10 cm",
@@ -182,7 +182,7 @@
     "description": { "str": "This is a dummy item.  If you see it something went wrong.", "//~": "NO_I18N" },
     "copy-from": "skull_abstract",
     "//1": "Animal skulls approximately the size of a cat or small breed dog. Tiny skulls are unlikely to puncture vehicle tires and usually use the mill_1_1 ratio.",
-    "delete": { "flags": [ "PUNCTURE_VEHICLE_WHEELS" ] },
+    "delete": { "flags": [ "DAMAGE_VEHICLE_WHEELS" ] },
     "weight": "100 g",
     "volume": "475 ml",
     "longest_side": "15 cm",

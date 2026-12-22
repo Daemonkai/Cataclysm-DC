@@ -1611,10 +1611,6 @@
     "type": "json_flag"
   },
   {
-    "id": "FLAT_TIRE",
-    "type": "json_flag"
-  },
-  {
     "id": "FELINE",
     "type": "json_flag"
   },
@@ -2298,8 +2294,7 @@
     "type": "json_flag"
   },
   {
-    "id": "PUNCTURE_VEHICLE_WHEELS",
-    "//": "Sharp or pointy item, capable to make a hole in your tire",
+    "id": "DAMAGE_VEHICLE_WHEELS",
     "type": "json_flag"
   },
   {

@@ -3376,6 +3376,11 @@ void item::io( Archive &archive )
     if( !Archive::is_input::value ) {
         return;
     }
+
+    // official saves can have tire faults that we removed
+    for( auto it = faults.begin(); it != faults.end(); ) {
+        it = it->is_valid() ? std::next( it ) : faults.erase( it );
+    }
     /* Loading has finished, following code is to ensure consistency and fixes bugs in saves. */
 
     load_legacy_craft_data( archive, craft_data_ );

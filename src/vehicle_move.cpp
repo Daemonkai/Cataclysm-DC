@@ -40,6 +40,7 @@
 #include "trap.h"
 #include "units.h"
 #include "units_utility.h"
+#include "value_ptr.h"
 #include "veh_type.h"
 #include "vpart_position.h"
 #include "vpart_range.h"
@@ -54,13 +55,8 @@ static const efftype_id effect_harnessed( "harnessed" );
 static const efftype_id effect_pet( "pet" );
 static const efftype_id effect_stunned( "stunned" );
 
-static const fault_id fault_axle_broken( "fault_axle_broken" );
-static const fault_id fault_cracked_rim( "fault_cracked_rim" );
-static const fault_id fault_flat_tire_riding_on_rims( "fault_flat_tire_riding_on_rims" );
-static const fault_id fault_punctured_tires( "fault_punctured_tires" );
-
 static const flag_id json_flag_CANNOT_TAKE_DAMAGE( "CANNOT_TAKE_DAMAGE" );
-static const flag_id json_flag_PUNCTURE_VEHICLE_WHEELS( "PUNCTURE_VEHICLE_WHEELS" );
+static const flag_id json_flag_DAMAGE_VEHICLE_WHEELS( "DAMAGE_VEHICLE_WHEELS" );
 
 static const itype_id fuel_type_animal( "animal" );
 static const itype_id fuel_type_battery( "battery" );
@@ -626,7 +622,6 @@ void vehicle::thrust( map &here, int thd, int z )
         }
         //make noise and consume fuel
         noise_and_smoke( here, load + alternator_load );
-        check_flats_do_rim_damage_or_sounds( here );
         consume_fuel( here, load + alternator_load, false );
         if( z != 0 && is_rotorcraft( here ) ) {
             requested_z_change = z;
@@ -1303,21 +1298,25 @@ double vehicle::hit_probability( const item &it, const vehicle_part *vp_wheel )
     // We don't have item widths, so just go with length. This will cause long narrow items to cover the maximum
     // extent at all times, rather than account for orientation.
     const double item_coverage = to_millimeter( it.length() ) / 1000.0;
-
-    const double wheel_coverage = static_cast<double>( vp_wheel->contact_area() ) / 100000.0;
+    // wheel width is in inches, so this scales it to a meter, i.e. the nominal width of a tile.
+    const double wheel_coverage = vp_wheel->get_base().type->wheel->width * 0.0254;
     return std::min( wheel_coverage + item_coverage, 1.0 );
 }
 
-double vehicle::wheel_damage_chance_vs_item( const item &it, const vehicle_part &vp_wheel ) const
+double vehicle::wheel_damage_chance_vs_item( const item &it, vehicle_part &vp_wheel ) const
 {
-    // We damage the tire, so we want to pick the weakest material
+    if( !it.has_flag( json_flag_DAMAGE_VEHICLE_WHEELS ) ) {
+        return 0.0;
+    }
+    // Wheels use the worst/softest possible value, the squishy parts. In other words, a wheel is damaged
+    // if its rubber tire is punctured.
     double wheel_hardness = item_hardness_calc( vp_wheel.get_base() ).first;
     if( vp_wheel.info().has_flag( "RESIST_RUNOVER_DAMAGE" ) ) {
         // Wheels with the flag have double effective hardness due to their design, etc.
         wheel_hardness = wheel_hardness * 2.0;
     }
     // Items attempting to do damage use the best/hardest possible value, the pointy bits.
-    const double item_hardness = item_hardness_calc( it ).second;
+    double item_hardness = item_hardness_calc( it ).second;
     // It is exponentially more difficult for soft items to damage wheels, even if you're hitting a lot of them.
     const double chance_to_damage = std::min( std::pow( item_hardness / wheel_hardness, 2.0 ), 1.0 );
     add_msg_debug( debugmode::DF_VEHICLE_MOVE,
@@ -1330,74 +1329,23 @@ double vehicle::wheel_damage_chance_vs_item( const item &it, const vehicle_part 
     return chance_to_damage;
 }
 
-static void apply_tire_punctures( vehicle_part *vp_wheel, std::vector<std::string> *messages )
-{
-    if( vp_wheel->has_fault( fault_flat_tire_riding_on_rims ) ) { // Already in worst possible state.
-        return;
-    }
-
-    if( !vp_wheel->has_fault( fault_punctured_tires ) ) {
-        if( vp_wheel->fault_set( fault_punctured_tires ) ) {
-            messages->emplace_back( string_format(
-                                        _( "You hear a loud pop from below, and your vehicle suddenly start to wobble like crazy!" ) ) );
-            return;
-        }
-    } else {
-        // Already punctured, but get hit *again* --> chance to instantly set 100% flat
-        if( vp_wheel->fault_set( fault_flat_tire_riding_on_rims ) ) {
-            messages->emplace_back( string_format(
-                                        _( "With a jolt, hitting something has blown out your tire!" ) ) );
-            return;
-        }
-    }
-}
-
-static void apply_generic_wheel_fault( vehicle_part *vp_wheel, std::vector<std::string> *messages )
-{
-    if( vp_wheel->has_fault( fault_axle_broken ) ) { // Already in worst possible state.
-        return;
-    }
-
-    // 90% chance to just crack rim on 'first' failure
-    // 10% chance to go straight to broken axle on any 'first' failure
-    // Wagon wheels are notorious for this kind of critical failure.
-    if( !vp_wheel->has_fault( fault_cracked_rim ) && x_in_y( 90, 100 ) ) {
-        if( vp_wheel->fault_set( fault_cracked_rim ) ) {
-            messages->emplace_back( string_format(
-                                        _( "You hear a crunch as you run something over!" ) ) );
-            return;
-        }
-    } else {
-        if( vp_wheel->fault_set( fault_axle_broken ) ) {
-            messages->emplace_back( string_format(
-                                        _( "Your vehicle lurches as one of the wheels gives out!" ) ) );
-            return;
-        }
-    }
-}
-
-static void apply_wheel_faults( vehicle_part *vp_wheel, std::vector<std::string> *messages )
-{
-    if( vp_wheel->faults_potential().count( fault_punctured_tires ) ) { // Most wheels
-        apply_tire_punctures( vp_wheel, messages );
-    } else if( vp_wheel->faults_potential().count( fault_cracked_rim ) ) { // Wooden cart wheels
-        apply_generic_wheel_fault( vp_wheel, messages );
-    }
-}
-
-void vehicle::damage_wheel_on_item( vehicle_part *vp_wheel, const item &it,
+void vehicle::damage_wheel_on_item( vehicle_part *vp_wheel, const item &it, int *damage_levels,
                                     std::vector<std::string> *messages ) const
 {
-    if( !it.has_flag( json_flag_PUNCTURE_VEHICLE_WHEELS ) ) {
-        return;
-    }
+    // bullshit to work around vehicle::damage_direct() --> vehicle::mod_hp() doing incorrect(??) calculations.
+    // Each damage instance should be worth exactly one 'level' of vehicle part damage.
+    const int one_damage_level = vp_wheel->info().durability *
+                                 ( static_cast<double>( itype::damage_scale ) / vp_wheel->max_damage() );
 
     const double chance_to_damage = wheel_damage_chance_vs_item( it, *vp_wheel );
 
-    if( chance_to_damage > 0.0 && chance_to_damage >= rng_float( 0.0, 1.0 ) ) {
-        apply_wheel_faults( vp_wheel, messages );
-        refresh_pivot( get_map() );
-        return;
+    if( chance_to_damage > 0.0 ) {
+        if( chance_to_damage >= rng_float( 0.0, 1.0 ) ) {
+            *damage_levels += one_damage_level;
+            //~%1$s vehicle name, %1$s vehicle part name, %3$s name of item being run over
+            messages->emplace_back( string_format( _( "The %1$s's %2$s is damaged by running over the %3$s!" ),
+                                                   disp_name(), vp_wheel->info().name(), it.tname() ) );
+        }
     }
 }
 
@@ -2336,7 +2284,7 @@ float map::vehicle_wheel_traction( const vehicle &veh, bool ignore_movement_modi
         }
 
         if( ignore_movement_modifiers ) {
-            traction_wheel_area += vp.contact_area();
+            traction_wheel_area += vpi.wheel_info->contact_area;
             continue; // Ignore the movement modifier if caller specifies a bool
         }
 
@@ -2351,8 +2299,6 @@ float map::vehicle_wheel_traction( const vehicle &veh, bool ignore_movement_modi
             }
         }
 
-        move_mod = std::max( move_mod, move_mod + vp.move_penalty() );
-
         if( move_mod == 0 ) {
             debugmsg( "move_mod resulted in a 0, ignoring wheel" );
             continue;
@@ -2361,9 +2307,9 @@ float map::vehicle_wheel_traction( const vehicle &veh, bool ignore_movement_modi
         // Reduce traction contribution on thick ice
         constexpr float THICK_ICE_TRACTION_FACTOR = 0.3f;
         if( tr.has_flag( ter_furn_flag::TFLAG_THICK_ICE ) ) {
-            traction_wheel_area += 2.0 * vp.contact_area() / move_mod * THICK_ICE_TRACTION_FACTOR;
+            traction_wheel_area += 2.0 * vpi.wheel_info->contact_area / move_mod * THICK_ICE_TRACTION_FACTOR;
         } else {
-            traction_wheel_area += 2.0 * vp.contact_area() / move_mod;
+            traction_wheel_area += 2.0 * vpi.wheel_info->contact_area / move_mod;
         }
     }
 
@@ -2401,7 +2347,7 @@ float map::vehicle_wheel_traction( const vehicle &veh, const tripoint_bub_ms &at
         }
 
         if( ignore_movement_modifiers ) {
-            traction_wheel_area += vp.contact_area();
+            traction_wheel_area += vpi.wheel_info->contact_area;
             continue;
         }
 
@@ -2416,8 +2362,6 @@ float map::vehicle_wheel_traction( const vehicle &veh, const tripoint_bub_ms &at
             }
         }
 
-        move_mod = std::max( move_mod, move_mod + vp.move_penalty() );
-
         if( move_mod == 0 ) {
             debugmsg( "move_mod resulted in a 0, ignoring wheel" );
             continue;
@@ -2425,9 +2369,9 @@ float map::vehicle_wheel_traction( const vehicle &veh, const tripoint_bub_ms &at
 
         constexpr float THICK_ICE_TRACTION_FACTOR = 0.3f;
         if( tr.has_flag( ter_furn_flag::TFLAG_THICK_ICE ) ) {
-            traction_wheel_area += 2.0 * vp.contact_area() / move_mod * THICK_ICE_TRACTION_FACTOR;
+            traction_wheel_area += 2.0 * vpi.wheel_info->contact_area / move_mod * THICK_ICE_TRACTION_FACTOR;
         } else {
-            traction_wheel_area += 2.0 * vp.contact_area() / move_mod;
+            traction_wheel_area += 2.0 * vpi.wheel_info->contact_area / move_mod;
         }
     }
 

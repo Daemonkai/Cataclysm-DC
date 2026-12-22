@@ -453,8 +453,6 @@ struct vehicle_part {
         /** Can a player or NPC use this part as a seat? */
         bool is_seat() const;
 
-        bool is_wheel() const;
-
         /* if this is a carried part, what is the name of the carried vehicle */
         std::string carried_name() const;
         /*@}*/
@@ -508,15 +506,6 @@ struct vehicle_part {
         */
         npc &get_targeting_npc( vehicle &veh );
         /*@}*/
-
-        // in cm^2
-        int contact_area() const;
-
-        // Part's base rolling resistance, plus any modifiers from faults etc
-        float rolling_resistance() const;
-
-        // Part's base move penalty, plus any modifiers from faults etc
-        int move_penalty() const;
 
         /** how much blood covers part (in turns). */
         int blood = 0;
@@ -1775,9 +1764,6 @@ class vehicle
         // Loop through engines and generate noise and smoke for each one
         void noise_and_smoke( map &here, int load, time_duration time = 1_turns );
 
-        // Actively moving vehicle with impaired wheels
-        void check_flats_do_rim_damage_or_sounds( map &here );
-
         /**
          * Calculates the sum of the area under the wheels of the vehicle.
          */
@@ -1951,10 +1937,10 @@ class vehicle
         static double hit_probability( const item &it, const vehicle_part *vp_wheel );
 
         // extracted helper for calculating damage chance in damage_wheel_on_item(). Used for tests.
-        double wheel_damage_chance_vs_item( const item &it, const vehicle_part &vp_wheel ) const;
+        double wheel_damage_chance_vs_item( const item &it, vehicle_part &vp_wheel ) const;
 
         // Calculates damage on the wheel from running over item and adds damage levels and messages to the vector if needed.
-        void damage_wheel_on_item( vehicle_part *vp_wheel, const item &it,
+        void damage_wheel_on_item( vehicle_part *vp_wheel, const item &it, int *damage_levels,
                                    std::vector<std::string> *messages ) const;
 
         // Process the trap beneath

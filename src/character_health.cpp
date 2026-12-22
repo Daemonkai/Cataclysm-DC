@@ -1199,9 +1199,6 @@ void Character::regen( int rate_multiplier )
                 if( part_healing > 0 ) {
                     mod_part_healed_total( healed_part, part_healing );
                     heal( healed_part, part_healing );
-                    // Consume 1 "health" for every Hit Point healed via non-medicine healing.
-                    // Using medicine reduces the ratio of health consumed to damage healed.
-                    mod_daily_health( -part_healing, -200 );
                 }
             }
         }

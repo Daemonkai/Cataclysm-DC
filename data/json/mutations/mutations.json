@@ -1704,7 +1704,6 @@
     "points": -3,
     "starting_trait": true,
     "chargen_allow_npc": false,
-    "purifiable": false,
     "vitamin_cost": 160
   },
   {
@@ -6432,7 +6431,6 @@
     "category": [ "MEDICAL" ],
     "points": 0,
     "vitamin_cost": 60,
-    "purifiable": false,
     "transform": { "target": "HYDE", "msg_transform": "The anger overtakes you!", "active": false, "moves": 10 },
     "triggers": [
       [
@@ -6465,7 +6463,6 @@
     "valid": false,
     "visibility": 8,
     "ugliness": 8,
-    "purifiable": false,
     "transform": { "target": "JEKYLL", "msg_transform": "The anger subsides.", "active": false, "moves": 10 },
     "social_modifiers": { "intimidate": 4 },
     "enchantments": [ { "values": [ { "value": "STRENGTH", "add": 3 }, { "value": "INTELLIGENCE", "add": -8 } ] } ],
@@ -6578,7 +6575,6 @@
     "changes_to": [ "CENOBITE" ],
     "threshreq": [ "THRESH_MEDICAL" ],
     "points": 4,
-    "purifiable": false,
     "vitamin_cost": 160,
     "visibility": 3,
     "ugliness": 2,
@@ -6622,7 +6618,6 @@
     "threshreq": [ "THRESH_MEDICAL" ],
     "points": 2,
     "vitamin_cost": 160,
-    "purifiable": false,
     "flags": [ "PAIN_IMMUNE" ],
     "//": "MASOCHIST_MED, CENOBITE, and NOPAIN don't cancel each other.  By design.  Poor painless people..."
   },
@@ -6675,7 +6670,6 @@
     "threshreq": [ "THRESH_MEDICAL", "THRESH_CHIMERA" ],
     "points": -1,
     "mixed_effect": true,
-    "purifiable": false,
     "vitamin_cost": 60,
     "//": "name courtesy of wiktionary's Greek for 'mutate'.  Greek-speakers, feel free to correct the term"
   },

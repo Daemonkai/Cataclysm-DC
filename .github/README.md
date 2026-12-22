@@ -9,6 +9,13 @@ Currently based on upstream <!-- base -->[303cf02](https://github.com/CleverRave
 <!-- log -->
 | Date | PR | What's back |
 |---|---|---|
+| 2026-12-23 | [#88949](https://github.com/CleverRaven/Cataclysm-DDA/pull/88949) You kill it; they own it | Loot from things you kill in someone else's territory isn't stolen. |
+| 2026-12-23 | [#87329](https://github.com/CleverRaven/Cataclysm-DDA/pull/87329) Blacklist a whole bunch of recipes in Aftershock | Craft bows, crossbows, clubs, anvils and stone tools in Aftershock. |
+| 2026-12-23 | [#86580](https://github.com/CleverRaven/Cataclysm-DDA/pull/86580) The golden rule for psychopaths | Psychopaths can carry on as one of their followers after dying. |
+| 2026-12-23 | [#85753](https://github.com/CleverRaven/Cataclysm-DDA/pull/85753) Remove reach attacks across z-levels (and [#85880](https://github.com/CleverRaven/Cataclysm-DDA/pull/85880)) | Spears and other reach weapons hit things one floor up or down. |
+| 2026-12-23 | [#84775](https://github.com/CleverRaven/Cataclysm-DDA/pull/84775) Implement flat tire fault and means to repair it (and [#84888](https://github.com/CleverRaven/Cataclysm-DDA/pull/84888), [#86498](https://github.com/CleverRaven/Cataclysm-DDA/pull/86498), [#86718](https://github.com/CleverRaven/Cataclysm-DDA/pull/86718), [#87250](https://github.com/CleverRaven/Cataclysm-DDA/pull/87250)) | No flat tires. Sharp junk just damages the wheel, like before. |
+| 2026-12-23 | [#84277](https://github.com/CleverRaven/Cataclysm-DDA/pull/84277) Getting hurt is bad for your long-term health (and [#84850](https://github.com/CleverRaven/Cataclysm-DDA/pull/84850)) | Healing doesn't eat your health anymore. |
+| 2026-12-23 | [#84242](https://github.com/CleverRaven/Cataclysm-DDA/pull/84242) Murdering humans('monsters') is still murdering humans | Killing civilians is regular guilt again, not the full murder penalty. |
 | 2026-12-22 | [#88178](https://github.com/CleverRaven/Cataclysm-DDA/pull/88178) You drop it; they own it (and [#88700](https://github.com/CleverRaven/Cataclysm-DDA/pull/88700)) | Stuff you drop in someone else's base stays yours. |
 | 2026-12-22 | [#87197](https://github.com/CleverRaven/Cataclysm-DDA/pull/87197) Fungal terrain doesn't spread fire | Fungus burns and the fire spreads again. |
 | 2026-12-22 | [#88488](https://github.com/CleverRaven/Cataclysm-DDA/pull/88488) Morale deadening (and [#88950](https://github.com/CleverRaven/Cataclysm-DDA/pull/88950)) | Guilt kills no longer wear down all your morale for good. The old rule is back: you stop caring after 100. |

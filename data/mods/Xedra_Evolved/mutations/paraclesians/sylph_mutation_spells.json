@@ -1,0 +1,952 @@
+[
+  {
+    "id": "xedra_sylph_magick",
+    "type": "magic_type",
+    "energy_source": "MANA",
+    "cannot_cast_flags": [ "NO_FEY_MAGIC", "NO_SPELLCASTING" ],
+    "cannot_cast_message": "Your magicks of the winds do not answer you!",
+    "failure_cost_percent": 0.25,
+    "max_book_level": 0,
+    "casting_xp_formula_id": "xe_fey_elemental_magick_arvore_exp_per_cast",
+    "failure_chance_formula_id": "xe_fey_elemental_magick_sylph_failure_chance"
+  },
+  {
+    "type": "enchantment",
+    "id": "ench_sylph_fulgurating_strikes_basic",
+    "condition": "ALWAYS",
+    "melee_damage_bonus": [
+      {
+        "type": "electric",
+        "add": { "math": [ "2 + rand(u_spell_count('school': 'SYLPH') / 2) + rand(u_skill('gramarye') )" ] }
+      }
+    ]
+  },
+  {
+    "type": "enchantment",
+    "id": "ench_sylph_fulgurating_strikes_advanced",
+    "condition": { "or": [ { "math": [ "u_spell_level_sum('school': 'SYLPH') >= 10" ] } ] },
+    "hit_you_effect": [ { "id": "sylph_fulgurating_strikes_lightning_fields", "hit_self": false, "once_in": 3 } ]
+  },
+  {
+    "type": "enchantment",
+    "id": "ench_sylph_louder_shouting",
+    "condition": "ACTIVE",
+    "values": [ { "value": "SHOUT_NOISE", "multiply": { "math": [ " 1 + (u_spell_level_sum('school': 'SYLPH') / 20)" ] } } ]
+  },
+  {
+    "type": "enchantment",
+    "id": "sylph_extra_dodges",
+    "condition": "ALWAYS",
+    "values": [ { "value": "BONUS_DODGE", "add": { "math": [ "1 + u_has_trait('THRESH_SYLPH')" ] } } ]
+  },
+  {
+    "type": "enchantment",
+    "id": "sylph_wind_weapons",
+    "condition": "ALWAYS",
+    "values": [ { "value": "RANGE", "multiply": { "math": [ "0.1 + (u_has_trait('THRESH_SYLPH') * 0.1)" ] } } ]
+  },
+  {
+    "type": "enchantment",
+    "id": "sylph_fast_cast",
+    "condition": "u_is_outside",
+    "values": [ { "value": "CASTING_TIME_MULTIPLIER", "multiply": -0.15 } ]
+  },
+  {
+    "type": "enchantment",
+    "id": "sylph_fast_cast2",
+    "condition": "u_is_outside",
+    "values": [ { "value": "CASTING_TIME_MULTIPLIER", "multiply": -0.15 } ],
+    "ench_effects": [ { "effect": "effect_subtle_spell_flag", "intensity": 1 } ]
+  },
+  {
+    "id": "cloud_of_steam_sylph",
+    "type": "SPELL",
+    "name": "Cloud of Steam",
+    "description": "You bring forth a cloud of boiling water.",
+    "effect": "attack",
+    "shape": "blast",
+    "valid_targets": [ "self", "ally", "hostile", "ground" ],
+    "skill": "gramarye",
+    "flags": [ "SOMATIC", "VERBAL", "RANDOM_DAMAGE", "NO_LEGS" ],
+    "max_level": 15,
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "difficulty": 4,
+    "damage_type": "xe_steam_damage",
+    "min_damage": {
+      "math": [
+        "(3 + (u_spell_count('school': 'SYLPH') * 1.2) + (u_skill('gramarye') * 1.9) ) * scaling_factor(u_val('intelligence') )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "(9 + (u_spell_count('school': 'SYLPH') * 2.3) + (u_skill('gramarye') * 3.4) ) * scaling_factor(u_val('intelligence') )"
+      ]
+    },
+    "min_aoe": { "math": [ "min( (3 + (u_spell_count('school': 'SYLPH') * 0.15) + (u_skill('gramarye') * 0.4) ), 12)" ] },
+    "max_aoe": { "math": [ "min( (3 + (u_spell_count('school': 'SYLPH') * 0.15) + (u_skill('gramarye') * 0.4) ), 12)" ] },
+    "min_range": { "math": [ "min( (6 + (u_spell_count('school': 'SYLPH') * 0.4) + (u_skill('gramarye') * 0.8) ), 20)" ] },
+    "max_range": { "math": [ "min( (6 + (u_spell_count('school': 'SYLPH') * 0.4) + (u_skill('gramarye') * 0.8) ), 20)" ] },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (200 + (u_spell_count('school': 'SYLPH') * -1.2) + (u_skill('gramarye') * -3.6) ), 120)" ] },
+    "base_energy_cost": { "math": [ "max( (350 + (u_spell_count('school': 'SYLPH') * -4.6) + (u_skill('gramarye') * -10) ), 150)" ] }
+  },
+  {
+    "id": "create_light_sylph",
+    "type": "SPELL",
+    "name": "Luminous Spark",
+    "description": "Creates a magical light.",
+    "valid_targets": [ "self" ],
+    "skill": "gramarye",
+    "flags": [ "SOMATIC", "NO_LEGS" ],
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "difficulty": 2,
+    "max_level": 15,
+    "effect": "spawn_item",
+    "effect_str": "magic_light",
+    "shape": "blast",
+    "min_damage": 1,
+    "max_damage": 1,
+    "min_duration": {
+      "math": [
+        "( 76732 + (u_spell_count('school': 'SYLPH') * 18151) + (u_skill('gramarye') * 29451) ) * scaling_factor(u_val('perception') )"
+      ]
+    },
+    "max_duration": {
+      "math": [
+        "( 159130 + (u_spell_count('school': 'SYLPH') * 31056) + (u_skill('gramarye') * 56123) ) * scaling_factor(u_val('perception') )"
+      ]
+    },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": 200,
+    "base_energy_cost": 150,
+    "learn_spells": { "sylph_pick_up_ranged_objects_spell": 10 }
+  },
+  {
+    "id": "zap_electrical_emission",
+    "type": "SPELL",
+    "name": "Storm-Touch",
+    "description": "Electricity emits from your extremities, shocking a creature you touch.",
+    "message": "tsszappp!",
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "effect": "attack",
+    "effect_str": "zapped",
+    "shape": "blast",
+    "valid_targets": [ "ally", "hostile", "ground" ],
+    "flags": [ "LOUD", "SOMATIC", "RANDOM_DAMAGE", "TOUCH_REQUIRED", "NO_LEGS" ],
+    "max_level": 15,
+    "min_damage": {
+      "math": [
+        "(3 + (u_spell_count('school': 'SYLPH') * 0.34) + (u_skill('gramarye') * 0.8) ) * scaling_factor(u_val('dexterity') )"
+      ]
+    },
+    "max_damage": {
+      "math": [ "(7 + (u_spell_count('school': 'SYLPH') * 1) + (u_skill('gramarye') * 2.1) ) * scaling_factor(u_val('dexterity') )" ]
+    },
+    "min_range": 1,
+    "max_range": 1,
+    "base_casting_time": { "math": [ "max( (100 + (u_spell_count('school': 'SYLPH') * -1) + (u_skill('gramarye') * -2.3) ), 50)" ] },
+    "base_energy_cost": { "math": [ "max( (75 + (u_spell_count('school': 'SYLPH') * -1.6) + (u_skill('gramarye') * -3) ), 25)" ] },
+    "magic_type": "xedra_sylph_magick",
+    "difficulty": 1,
+    "sound_description": "a crackle",
+    "damage_type": "electric",
+    "learn_spells": { "sylph_call_lightning": 6 }
+  },
+  {
+    "id": "sylph_call_lightning",
+    "type": "SPELL",
+    "name": "Crash of Lightning",
+    "description": "The goto ability for many Sylphs, this does just what you expect: you shoot lightning from your fingertips.  However, this lightning is more directed than most lightning, and travels in a line through most non-solid targets.",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "effect": "attack",
+    "effect_str": "downed",
+    "shape": "line",
+    "skill": "gramarye",
+    "valid_targets": [ "ally", "hostile", "ground" ],
+    "flags": [ "LOUD", "SOMATIC", "NO_LEGS", "RANDOM_DAMAGE", "RANDOM_DURATION" ],
+    "max_level": 15,
+    "difficulty": 6,
+    "min_damage": {
+      "math": [
+        "(6 + (u_spell_count('school': 'SYLPH') * 0.84) + (u_skill('gramarye') * 1.2) ) * scaling_factor(u_val('dexterity') )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "(26 + (u_spell_count('school': 'SYLPH') * 1.5) + (u_skill('gramarye') * 3.9) ) * scaling_factor(u_val('dexterity') )"
+      ]
+    },
+    "min_duration": 150,
+    "max_duration": 450,
+    "min_range": { "math": [ "min( (2 + (u_spell_count('school': 'SYLPH') * 0.4) + (u_skill('gramarye') * 0.9) ), 35)" ] },
+    "max_range": { "math": [ "min( (2 + (u_spell_count('school': 'SYLPH') * 0.4) + (u_skill('gramarye') * 0.9) ), 35)" ] },
+    "min_aoe": 1,
+    "max_aoe": 1,
+    "base_casting_time": { "math": [ "max( (200 + (u_spell_count('school': 'SYLPH') * -2.6) + (u_skill('gramarye') * -4.6) ), 100)" ] },
+    "base_energy_cost": { "math": [ "max( (240 + (u_spell_count('school': 'SYLPH') * -3.2) + (u_skill('gramarye') * -6.9) ), 80)" ] },
+    "magic_type": "xedra_sylph_magick",
+    "field_id": "fd_electricity",
+    "min_field_intensity": 1,
+    "max_field_intensity": 1,
+    "field_chance": 1,
+    "damage_type": "electric",
+    "sound_description": "a crackle",
+    "energy_source": "MANA"
+  },
+  {
+    "type": "SPELL",
+    "id": "clap_of_thunder",
+    "name": "Clap of Thunder",
+    "description": "A thunder clap at a distance.",
+    "valid_targets": [ "hostile", "ground", "self", "ally" ],
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "magic_type": "xedra_sylph_magick",
+    "effect": "flashbang",
+    "shape": "blast",
+    "flags": [ "LOUD" ],
+    "max_level": 15,
+    "difficulty": 3,
+    "min_range": { "math": [ "min( (12 + (u_spell_count('school': 'SYLPH') * 0.35) + (u_skill('gramarye') * 0.6) ), 24)" ] },
+    "max_range": { "math": [ "min( (12 + (u_spell_count('school': 'SYLPH') * 0.35) + (u_skill('gramarye') * 0.6) ), 24)" ] },
+    "min_aoe": { "math": [ "min( (4 + (u_spell_count('school': 'SYLPH') * 0.15) + (u_skill('gramarye') * 0.25) ), 7)" ] },
+    "max_aoe": { "math": [ "min( (4 + (u_spell_count('school': 'SYLPH') * 0.15) + (u_skill('gramarye') * 0.25) ), 7)" ] },
+    "base_casting_time": { "math": [ "max( (200 + (u_spell_count('school': 'SYLPH') * -2.2) + (u_skill('gramarye') * -4.1) ), 80)" ] },
+    "base_energy_cost": { "math": [ "max( (90 + (u_spell_count('school': 'SYLPH') * -1.8) + (u_skill('gramarye') * -3.2) ), 35)" ] }
+  },
+  {
+    "id": "electrical_field",
+    "type": "SPELL",
+    "name": "Electrical Field",
+    "description": "Summons a field of electricity.",
+    "message": "tsszappp!",
+    "valid_targets": [ "hostile", "ground" ],
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "flags": [ "LOUD", "NO_PROJECTILE", "RANDOM_DAMAGE", "NO_HANDS", "NO_LEGS" ],
+    "effect": "attack",
+    "shape": "blast",
+    "damage_type": "electric",
+    "difficulty": 2,
+    "min_aoe": { "math": [ "min( (1 + (u_spell_count('school': 'SYLPH') * 0.25) + (u_skill('gramarye') * 0.4) ), 7)" ] },
+    "max_aoe": { "math": [ "min( (1 + (u_spell_count('school': 'SYLPH') * 0.25) + (u_skill('gramarye') * 0.4) ), 7)" ] },
+    "field_id": "fd_electricity",
+    "min_field_intensity": 2,
+    "max_field_intensity": 6,
+    "field_intensity_increment": 1,
+    "max_level": 15,
+    "min_range": { "math": [ "min( (2 + (u_spell_count('school': 'SYLPH') * 0.5) + (u_skill('gramarye') * 1.1) ), 40)" ] },
+    "max_range": { "math": [ "min( (2 + (u_spell_count('school': 'SYLPH') * 0.5) + (u_skill('gramarye') * 1.1) ), 40)" ] },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (100 + (u_spell_count('school': 'SYLPH') * -1.8) + (u_skill('gramarye') * -3.6) ), 50)" ] },
+    "base_energy_cost": { "math": [ "max( (400 + (u_spell_count('school': 'SYLPH') * -7.5) + (u_skill('gramarye') * -12.8) ), 150)" ] },
+    "sound_type": "combat",
+    "sound_description": "zzzpptttt!",
+    "learn_spells": { "sylph_inner_storm": 6 }
+  },
+  {
+    "id": "sylph_inner_storm",
+    "type": "SPELL",
+    "name": "The Storm Within",
+    "description": "Unleash the lightning that lurks in inside living (and formerly living) things, causing a small amount of damage and disorienting them.  This spell does not affect robots.",
+    "message": "tsszappp!",
+    "valid_targets": [ "hostile" ],
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "flags": [ "RANDOM_DAMAGE", "SOMATIC", "VERBLE", "NO_LEGS" ],
+    "effect": "attack",
+    "effect_str": "zapped",
+    "shape": "blast",
+    "damage_type": "electric",
+    "difficulty": 4,
+    "min_damage": {
+      "math": [
+        "(3 + (u_spell_count('school': 'SYLPH') * 0.64) + (u_skill('gramarye') * 0.9) ) * scaling_factor(u_val('perception') )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "(18 + (u_spell_count('school': 'SYLPH') * 1.4) + (u_skill('gramarye') * 2.9) ) * scaling_factor(u_val('perception') )"
+      ]
+    },
+    "min_duration": { "math": [ "(251 + (u_spell_count('school': 'SYLPH') * 82) + (u_skill('gramarye') * 143) )" ] },
+    "max_duration": { "math": [ "(628 + (u_spell_count('school': 'SYLPH') * 122) + (u_skill('gramarye') * 282) )" ] },
+    "min_aoe": { "math": [ "min( (2 + (u_spell_count('school': 'SYLPH') * 0.4) + (u_skill('gramarye') * 0.75) ), 15)" ] },
+    "max_aoe": { "math": [ "min( (2 + (u_spell_count('school': 'SYLPH') * 0.4) + (u_skill('gramarye') * 0.75) ), 15)" ] },
+    "max_level": 15,
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (150 + (u_spell_count('school': 'SYLPH') * -1.8) + (u_skill('gramarye') * -3.6) ), 75)" ] },
+    "base_energy_cost": { "math": [ "max( (500 + (u_spell_count('school': 'SYLPH') * -9.5) + (u_skill('gramarye') * -18.8) ), 250)" ] },
+    "sound_type": "combat",
+    "sound_description": "cracklezzbit!",
+    "field_id": "fd_electricity",
+    "min_field_intensity": 1,
+    "max_field_intensity": 3,
+    "field_intensity_increment": 1,
+    "ignored_monster_species": [ "CYBORG", "LEECH_PLANT", "ROBOT", "ROBOT_FLYING" ],
+    "learn_spells": { "sylph_avatar_of_the_storm_spell": 10 }
+  },
+  {
+    "id": "sylph_fulgurating_strikes_lightning_fields",
+    "type": "SPELL",
+    "name": { "str": "Fulgurating Strikes Lightning Fields", "//~": "NO_I18N" },
+    "description": { "str": "The lightning fields generated by fulgurating strikes", "//~": "NO_I18N" },
+    "valid_targets": [ "ally", "hostile", "ground" ],
+    "effect": "attack",
+    "shape": "blast",
+    "min_damage": 1,
+    "max_damage": 1,
+    "min_range": 1,
+    "damage_type": "electric",
+    "flags": [ "RANDOM_AOE" ],
+    "min_aoe": 1,
+    "max_aoe": 2,
+    "field_id": "fd_electricity",
+    "field_chance": 2,
+    "min_field_intensity": 1,
+    "max_field_intensity": 4,
+    "field_intensity_variance": 10
+  },
+  {
+    "id": "sylph_reduce_encumbrance_spell",
+    "type": "SPELL",
+    "name": "Lighter than Air",
+    "description": "Enchant your worn equipment with the lightness of air, reducing its effects on your movement.",
+    "message": "Wind rushes around your body and you feel lighter.",
+    "valid_targets": [ "self" ],
+    "skill": "gramarye",
+    "effect": "attack",
+    "effect_str": "effect_sylph_reduce_encumbrance",
+    "shape": "blast",
+    "spell_class": "SYLPH",
+    "teachable": false,
+    "flags": [ "SOMATIC", "VERBAL", "NO_PROJECTILE", "RANDOM_DURATION", "NO_LEGS" ],
+    "max_level": 15,
+    "difficulty": 6,
+    "min_duration": {
+      "math": [
+        "(9023 + (u_spell_count('school': 'SYLPH') * 4851) + (u_skill('gramarye') * 18531) ) * scaling_factor(u_val('intelligence') )"
+      ]
+    },
+    "max_duration": {
+      "math": [
+        "(21853 + (u_spell_count('school': 'SYLPH') * 9315) + (u_skill('gramarye') * 42915) ) * scaling_factor(u_val('intelligence') )"
+      ]
+    },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (500 + (u_spell_count('school': 'SYLPH') * -2.2) + (u_skill('gramarye') * -6.9) ), 150)" ] },
+    "base_energy_cost": { "math": [ "max( (400 + (u_spell_count('school': 'SYLPH') * -3.8) + (u_skill('gramarye') * -6.2) ), 250)" ] },
+    "learn_spells": { "sylph_let_allies_fly": 5 }
+  },
+  {
+    "id": "sylph_reveal_overmap_spell",
+    "type": "SPELL",
+    "name": "Like a Bird on the Wing",
+    "description": "Concentrating for a moment, you can hurl your senses into the air, seeing the landscape spread out before you.  This spell only works outdoors.",
+    "flags": [ "SOMATIC", "VERBAL" ],
+    "teachable": false,
+    "valid_targets": [ "self" ],
+    "caster_condition": "u_is_outside",
+    "caster_condition_fail_message": "You must be outdoors to cast Like a Bird on the Wing.",
+    "max_level": 15,
+    "difficulty": 7,
+    "spell_class": "SYLPH",
+    "effect": "map",
+    "shape": "blast",
+    "min_aoe": { "math": [ "min( (10 + (u_spell_count('school': 'SYLPH') * 1) + (u_skill('gramarye') * 2.1) ), 50)" ] },
+    "max_aoe": { "math": [ "min( (10 + (u_spell_count('school': 'SYLPH') * 1) + (u_skill('gramarye') * 2.1) ), 50)" ] },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (6000 + (u_spell_count('school': 'SYLPH') * -126) + (u_skill('gramarye') * -190) ), 1500)" ] },
+    "base_energy_cost": { "math": [ "max( (350 + (u_spell_count('school': 'SYLPH') * -6) + (u_skill('gramarye') * -10) ), 150)" ] }
+  },
+  {
+    "id": "sylph_charge_dash_spell",
+    "type": "SPELL",
+    "name": { "str": "Stormwind Stride" },
+    "description": "Charge forward like a sudden gust of wind.",
+    "valid_targets": [ "hostile", "ground" ],
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "flags": [ "VERBAL", "NO_HANDS", "LOUD" ],
+    "difficulty": 2,
+    "max_level": 15,
+    "effect": "dash",
+    "shape": "cone",
+    "min_damage": 0,
+    "max_damage": 0,
+    "min_range": {
+      "math": [
+        "min( ( (4 + (u_spell_count('school': 'SYLPH') * 0.6) + (u_skill('gramarye') * 1.2) ) * scaling_factor(u_val('dexterity') ) ), 30)"
+      ]
+    },
+    "max_range": {
+      "math": [
+        "min( ( (4 + (u_spell_count('school': 'SYLPH') * 0.6) + (u_skill('gramarye') * 1.2) ) * scaling_factor(u_val('dexterity') ) ), 30)"
+      ]
+    },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (100 + (u_spell_count('school': 'SYLPH') * -1.8) + (u_skill('gramarye') * -3.6) ), 50)" ] },
+    "base_energy_cost": { "math": [ "max( (250 + (u_spell_count('school': 'SYLPH') * -3.1) + (u_skill('gramarye') * -4.5) ), 150)" ] },
+    "learn_spells": { "sylph_reduce_encumbrance_spell": 6 }
+  },
+  {
+    "id": "sylph_increase_ally_speed_spell",
+    "type": "SPELL",
+    "name": "Favonian Murmuration",
+    "description": "With a burst of fae magick, you infuse the speed of the west wind into one of your allies, allowing them to move much more quickly for a time.",
+    "valid_targets": [ "ally" ],
+    "skill": "gramarye",
+    "effect": "attack",
+    "effect_str": "effect_sylph_increase_ally_speed",
+    "shape": "blast",
+    "spell_class": "SYLPH",
+    "teachable": false,
+    "flags": [ "SOMATIC", "VERBAL", "NO_PROJECTILE", "RANDOM_DURATION", "NO_LEGS" ],
+    "max_level": 15,
+    "difficulty": 5,
+    "min_duration": { "math": [ "(18402 + (u_spell_count('school': 'SYLPH') * 6138) + (u_skill('gramarye') * 23695) )" ] },
+    "max_duration": { "math": [ "(39153 + (u_spell_count('school': 'SYLPH') * 13815) + (u_skill('gramarye') * 60452) )" ] },
+    "min_range": { "math": [ "min( (1 + (u_spell_count('school': 'SYLPH') * 0.5) + (u_skill('gramarye') * 1.1) ), 20)" ] },
+    "max_range": { "math": [ "min( (1 + (u_spell_count('school': 'SYLPH') * 0.5) + (u_skill('gramarye') * 1.1) ), 20)" ] },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (450 + (u_spell_count('school': 'SYLPH') * -2.1) + (u_skill('gramarye') * -5.8) ), 250)" ] },
+    "base_energy_cost": { "math": [ "max( (500 + (u_spell_count('school': 'SYLPH') * -4.1) + (u_skill('gramarye') * -6.5) ), 300)" ] },
+    "learn_spells": { "sylph_let_allies_fly": 8 }
+  },
+  {
+    "id": "sylph_let_allies_fly",
+    "type": "SPELL",
+    "name": "Wind-Walking",
+    "description": "Enchant an ally (or yourself), causing the winds to bear you up and letting you walk on the air.  This spell does not allow you to climb air like a ladder, only cross it horizontally.",
+    "message": "The winds bear up your target.",
+    "valid_targets": [ "self", "ally" ],
+    "skill": "gramarye",
+    "effect": "attack",
+    "effect_str": "effect_sylph_levitation",
+    "shape": "blast",
+    "spell_class": "SYLPH",
+    "teachable": false,
+    "flags": [ "SOMATIC", "VERBAL", "NO_PROJECTILE", "RANDOM_DURATION", "NO_LEGS" ],
+    "max_level": 15,
+    "difficulty": 7,
+    "min_duration": { "math": [ "(12613 + (u_spell_count('school': 'SYLPH') * 4531) + (u_skill('gramarye') * 16325) )" ] },
+    "max_duration": { "math": [ "(28185 + (u_spell_count('school': 'SYLPH') * 11215) + (u_skill('gramarye') * 38123) )" ] },
+    "min_range": 1,
+    "max_range": 1,
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (350 + (u_spell_count('school': 'SYLPH') * -2.1) + (u_skill('gramarye') * -5.8) ), 150)" ] },
+    "base_energy_cost": { "math": [ "max( (750 + (u_spell_count('school': 'SYLPH') * -4.1) + (u_skill('gramarye') * -6.5) ), 500)" ] }
+  },
+  {
+    "id": "sylph_bonus_melee_range_spell",
+    "type": "SPELL",
+    "name": "Breeze-Cutting Blows",
+    "description": "The Sylph strikes through the air so precisely that the air itself is cut and carries their force outward.  While the spell is in effect, the Sylph can make melee strikes and affect distant targets.",
+    "valid_targets": [ "self" ],
+    "skill": "gramarye",
+    "effect": "attack",
+    "effect_str": "effect_sylph_bonus_melee_range",
+    "shape": "blast",
+    "spell_class": "SYLPH",
+    "teachable": false,
+    "flags": [ "VERBAL", "NO_PROJECTILE", "NO_LEGS", "NO_HANDS" ],
+    "max_level": 15,
+    "difficulty": 7,
+    "min_duration": { "math": [ "(18402 + (u_spell_count('school': 'SYLPH') * 6138) + (u_skill('gramarye') * 23695) )" ] },
+    "max_duration": { "math": [ "(39153 + (u_spell_count('school': 'SYLPH') * 13815) + (u_skill('gramarye') * 60452) )" ] },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (200 + (u_spell_count('school': 'SYLPH') * -0.7) + (u_skill('gramarye') * -2.1) ), 150)" ] },
+    "base_energy_cost": { "math": [ "max( (500 + (u_spell_count('school': 'SYLPH') * -4.3) + (u_skill('gramarye') * -6.8) ), 250)" ] },
+    "learn_spells": { "sylph_pick_up_ranged_objects_spell": 5 }
+  },
+  {
+    "id": "sylph_cultivate_goblin_fruit",
+    "type": "SPELL",
+    "name": "Cultivate Goblin Fruit",
+    "description": "You may spin a bit of fae magic into the winds, bringing forth a goblin fruit.  Goblin fruit have a variety of effects, never predictable but always at least somewhat beneficial.  This spell may only be cast above group level when the wind is blowing strongly.",
+    "valid_targets": [ "self" ],
+    "caster_condition": {
+      "or": [
+        { "and": [ "u_is_outside", { "math": [ "weather('windpower') >= 15" ] } ] },
+        { "and": [ "u_is_outside", { "math": [ "u_val('pos_z') >= 1" ] } ] }
+      ]
+    },
+    "caster_condition_fail_message": "You must above the ground in the blowing wind to summon a goblin fruit.",
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "effect": "spawn_item",
+    "effect_str": "spell_spawned_goblin_fruit_sylph",
+    "shape": "blast",
+    "flags": [ "SOMATIC", "VERBAL", "NO_LEGS", "NO_HANDS", "SPAWN_GROUP", "PERMANENT", "PERMANENT_ALL_LEVELS" ],
+    "max_level": 15,
+    "difficulty": 8,
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (180000 + (u_spell_count('school': 'SYLPH') * -986) + (u_skill('gramarye') * -3185) ), 6000)" ] },
+    "base_energy_cost": 450
+  },
+  {
+    "id": "summon_air_sprite",
+    "type": "SPELL",
+    "name": "Call the Children of the Winds",
+    "description": "A lesser air elemental is summoned to support you.",
+    "valid_targets": [ "ground" ],
+    "flags": [ "SOMATIC", "VERBAL", "SPAWN_GROUP", "SPAWN_GROUP" ],
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "range_increment": 1,
+    "max_level": 35,
+    "difficulty": 3,
+    "effect": "summon",
+    "effect_str": "GROUP_GENIUS_SYLPH_LESSER",
+    "shape": "blast",
+    "min_damage": { "math": [ "min( (1 + (u_spell_count('school': 'SYLPH') * 0.16) + (u_skill('gramarye') * 0.25) ), 8)" ] },
+    "max_damage": { "math": [ "min( (1 + (u_spell_count('school': 'SYLPH') * 0.16) + (u_skill('gramarye') * 0.25) ), 8)" ] },
+    "min_range": { "math": [ "min( (1 + (u_spell_count('school': 'SYLPH') * 0.22) + (u_skill('gramarye') * 0.4) ), 15)" ] },
+    "max_range": { "math": [ "min( (1 + (u_spell_count('school': 'SYLPH') * 0.22) + (u_skill('gramarye') * 0.4) ), 15)" ] },
+    "min_aoe": 2,
+    "max_aoe": 2,
+    "min_duration": {
+      "math": [
+        "( 22845 + (u_spell_count('school': 'SYLPH') * 2548) + (u_skill('gramarye') * 8165) ) * scaling_factor(u_val('dexterity') )"
+      ]
+    },
+    "max_duration": {
+      "math": [
+        "( 49285 + (u_spell_count('school': 'SYLPH') * 5942) + (u_skill('gramarye') * 14953) ) * scaling_factor(u_val('dexterity') )"
+      ]
+    },
+    "magic_type": "xedra_sylph_magick",
+    "base_energy_cost": 200,
+    "base_casting_time": 3000
+  },
+  {
+    "id": "paraclesian_spell_dodge_bonus_sylph",
+    "type": "SPELL",
+    "name": "The Wind Blows, the Willow Bends",
+    "description": "Like the flitting wind or the flexible willow, the spell allows you to avoid attacks much more easily.  It has <color_yellow>reduced effects</color> indoors.",
+    "valid_targets": [ "ground" ],
+    "flags": [ "SOMATIC", "VERBAL", "SPAWN_GROUP", "SPAWN_GROUP" ],
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "effect": "effect_on_condition",
+    "effect_str": "EOC_APPLY_PARACLESIAN_DODGE_BONUS_SYLPH",
+    "shape": "blast",
+    "difficulty": 5,
+    "min_duration": {
+      "math": [
+        "( 20485 + (u_spell_count('school': 'SYLPH') * 6712) + (u_skill('gramarye') * 9785) ) * scaling_factor(u_val('perception') )"
+      ]
+    },
+    "max_duration": {
+      "math": [
+        "( 39855 + (u_spell_count('school': 'SYLPH') * 10235) + (u_skill('gramarye') * 21853) ) * scaling_factor(u_val('perception') )"
+      ]
+    },
+    "magic_type": "xedra_sylph_magick",
+    "base_energy_cost": { "math": [ "max( (600 + (u_spell_count('school': 'SYLPH') * -4.8) + (u_skill('gramarye') * -6.7) ), 400)" ] },
+    "base_casting_time": 150,
+    "learn_spells": { "sylph_reduce_encumbrance_spell": 7 }
+  },
+  {
+    "id": "ominous_wind",
+    "type": "SPELL",
+    "name": "Ominous Wind",
+    "description": "A whistling wind gusts past your shoulder in the direction you've pointed.  It creates a fearful effect in your foes.",
+    "valid_targets": [ "hostile", "ground" ],
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "effect": "attack",
+    "effect_str": "morale",
+    "shape": "cone",
+    "affected_body_parts": [ "torso" ],
+    "max_level": 15,
+    "min_damage": { "math": [ "(-8 + (u_spell_count('school': 'SYLPH') * -0.45) + (u_skill('gramarye') * -1) )" ] },
+    "max_damage": { "math": [ "(-18 + (u_spell_count('school': 'SYLPH') * -1) + (u_skill('gramarye') * -2.3) )" ] },
+    "min_aoe": { "math": [ "min( (2 + (u_spell_count('school': 'SYLPH') * 0.25) + (u_skill('gramarye') * 0.4) ), 10)" ] },
+    "max_aoe": { "math": [ "min( (2 + (u_spell_count('school': 'SYLPH') * 0.25) + (u_skill('gramarye') * 0.4) ), 10)" ] },
+    "min_range": 1,
+    "max_range": 1,
+    "min_duration": {
+      "math": [
+        "( 592 + (u_spell_count('school': 'SYLPH') * 82) + (u_skill('gramarye') * 237) ) * scaling_factor(u_val('perception') )"
+      ]
+    },
+    "max_duration": {
+      "math": [
+        "( 1523 + (u_spell_count('school': 'SYLPH') * 135) + (u_skill('gramarye') * 512) ) * scaling_factor(u_val('perception') )"
+      ]
+    },
+    "base_casting_time": 200,
+    "base_energy_cost": 200,
+    "magic_type": "xedra_sylph_magick",
+    "difficulty": 0,
+    "flags": [ "LOUD", "SOMATIC", "RANDOM_DAMAGE", "NO_LEGS" ]
+  },
+  {
+    "id": "pushing_wind",
+    "type": "SPELL",
+    "name": "Pushing Wind",
+    "description": "Shove something away with a burst of elemental air.",
+    "message": "You hurl your target away.",
+    "valid_targets": [ "ally", "hostile", "item", "ground" ],
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "flags": [ "RANDOM_DAMAGE", "NO_HANDS", "NO_LEGS", "NO_EXPLOSION_SFX" ],
+    "effect": "directed_push",
+    "shape": "cone",
+    "difficulty": 2,
+    "max_level": 15,
+    "damage_type": "bashing",
+    "min_damage": { "math": [ "(2 + (u_spell_count('school': 'SYLPH') * 0.11) + (u_skill('gramarye') * 0.4) )" ] },
+    "max_damage": { "math": [ "(6 + (u_spell_count('school': 'SYLPH') * 0.3) + (u_skill('gramarye') * 0.65) )" ] },
+    "min_range": {
+      "math": [
+        "min( ( (1 + (u_spell_count('school': 'SYLPH') * 0.5) + (u_skill('gramarye') * 0.9) ) * scaling_factor(u_val('intelligence') )  ), 40)"
+      ]
+    },
+    "max_range": {
+      "math": [
+        "min( ( (1 + (u_spell_count('school': 'SYLPH') * 0.5) + (u_skill('gramarye') * 0.9) ) * scaling_factor(u_val('intelligence') )  ), 40)"
+      ]
+    },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (100 + (u_spell_count('school': 'SYLPH') * -0.7) + (u_skill('gramarye') * -2.1) ), 60)" ] },
+    "base_energy_cost": { "math": [ "max( (125 + (u_spell_count('school': 'SYLPH') * -1.3) + (u_skill('gramarye') * -3.8) ), 50)" ] },
+    "learn_spells": { "sylph_hammer_of_winds_spell": 5, "sylph_pick_up_ranged_objects_spell": 8 }
+  },
+  {
+    "id": "sylph_pick_up_ranged_objects_spell",
+    "type": "SPELL",
+    "name": "Ephemeral Grasp",
+    "description": "Reach out with a gust of wind to pick up an object from a distance and bring it to you.",
+    "message": "You reach out with a hand of air.",
+    "teachable": false,
+    "flags": [ "SOMATIC", "RANDOM_DAMAGE", "NO_LEGS" ],
+    "valid_targets": [ "item", "ground", "self", "ally", "hostile" ],
+    "spell_class": "SYLPH",
+    "skill": "gramarye",
+    "difficulty": 3,
+    "max_level": 15,
+    "effect": "pickup",
+    "shape": "blast",
+    "min_damage": { "math": [ "max((150 + (u_spell_count('school': 'SYLPH') * -2.6) + (u_skill('gramarye') * -5.4) ), 100)" ] },
+    "max_damage": { "math": [ "max((350 + (u_spell_count('school': 'SYLPH') * -3.9) + (u_skill('gramarye') * -8.9) ), 250)" ] },
+    "min_range": { "math": [ "min( (3 + (u_spell_count('school': 'SYLPH') * 0.6) + (u_skill('gramarye') * 1.2) ), 40)" ] },
+    "max_range": { "math": [ "min( (3 + (u_spell_count('school': 'SYLPH') * 0.6) + (u_skill('gramarye') * 1.2) ), 40)" ] },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (75 + (u_spell_count('school': 'SYLPH') * -0.6) + (u_skill('gramarye') * -1.3) ), 45)" ] },
+    "base_energy_cost": { "math": [ "max( (75 + (u_spell_count('school': 'SYLPH') * -0.6) + (u_skill('gramarye') * -1.2) ), 40)" ] }
+  },
+  {
+    "id": "sylph_hammer_of_winds_spell",
+    "type": "SPELL",
+    "name": "Hammer of the Winds",
+    "description": "Unleash a burst of air, knocking back everyone around you.",
+    "message": "Howling winds burst outward!",
+    "teachable": false,
+    "flags": [ "SOMATIC", "VERBAL", "NO_LEGS" ],
+    "valid_targets": [ "hostile", "ally" ],
+    "spell_class": "SYLPH",
+    "skill": "gramarye",
+    "difficulty": 6,
+    "max_level": 15,
+    "effect": "effect_on_condition",
+    "effect_str": "EOC_SYLPH_HAMMER_OF_WINDS",
+    "shape": "blast",
+    "min_aoe": 1,
+    "max_aoe": 1,
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (75 + (u_spell_count('school': 'SYLPH') * -0.6) + (u_skill('gramarye') * -1.3) ), 45)" ] },
+    "base_energy_cost": { "math": [ "max( (75 + (u_spell_count('school': 'SYLPH') * -0.6) + (u_skill('gramarye') * -1.2) ), 40)" ] },
+    "learn_spells": { "sylph_dodge_ranged_attacks_spell": 6 }
+  },
+  {
+    "id": "sylph_clear_the_air",
+    "type": "SPELL",
+    "name": "Purifying the Air",
+    "description": "Reassert the purity of the air around yourself, removing contaminants such as smoke or pollen.",
+    "message": "The air begins to smell sweet.",
+    "valid_targets": [ "ground", "self", "ally", "hostile" ],
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "difficulty": 5,
+    "max_level": 15,
+    "flags": [ "VERBAL", "SOMATIC", "NO_EXPLOSION_SFX" ],
+    "effect": "ter_transform",
+    "effect_str": "ter_sylph_clear_the_air",
+    "shape": "blast",
+    "min_aoe": { "math": [ "min( (3 + (u_spell_count('school': 'SYLPH') * 0.55) + (u_skill('gramarye') * 0.8) ), 12)" ] },
+    "max_aoe": { "math": [ "min( (3 + (u_spell_count('school': 'SYLPH') * 0.55) + (u_skill('gramarye') * 0.8) ), 12)" ] },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (250 + (u_spell_count('school': 'SYLPH') * -1.2) + (u_skill('gramarye') * -3.1) ), 125)" ] },
+    "base_energy_cost": { "math": [ "max( (75 + (u_spell_count('school': 'SYLPH') * -0.6) + (u_skill('gramarye') * -1.2) ), 50)" ] }
+  },
+  {
+    "id": "sylph_hindering_wind_spell",
+    "type": "SPELL",
+    "name": "Hindering Winds",
+    "description": "Surround a target with a blanket of buffeting winds, slowing them and hindering their freedom of movement.",
+    "valid_targets": [ "hostile" ],
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "flags": [ "VERBAL", "SOMATIC", "NO_LEGS" ],
+    "difficulty": 4,
+    "max_level": 15,
+    "effect": "attack",
+    "effect_str": "effect_sylph_hindering_wind",
+    "shape": "blast",
+    "min_range": { "math": [ "min( (1 + (u_spell_count('school': 'SYLPH') * 0.6) + (u_skill('gramarye') * 1.2) ), 40)" ] },
+    "max_range": { "math": [ "min( (1 + (u_spell_count('school': 'SYLPH') * 0.6) + (u_skill('gramarye') * 1.2) ), 40)" ] },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (250 + (u_spell_count('school': 'SYLPH') * -1.2) + (u_skill('gramarye') * -3.1) ), 125)" ] },
+    "base_energy_cost": { "math": [ "max( (75 + (u_spell_count('school': 'SYLPH') * -0.6) + (u_skill('gramarye') * -1.2) ), 50)" ] },
+    "learn_spells": { "sylph_hammer_of_winds_spell": 7, "sylph_dodge_ranged_attacks_spell": 13 }
+  },
+  {
+    "id": "sylph_dodge_ranged_attacks_spell",
+    "type": "SPELL",
+    "name": "Heart of the Hurricane",
+    "description": "Surround yourself or an ally with a swirling vortex of wind, making you harder to hit with ranged attacks.",
+    "valid_targets": [ "self", "ally" ],
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "flags": [ "VERBAL", "SOMATIC", "NO_LEGS" ],
+    "difficulty": 8,
+    "max_level": 15,
+    "effect": "attack",
+    "effect_str": "effect_sylph_dodge_ranged_attacks",
+    "shape": "blast",
+    "min_duration": {
+      "math": [
+        "( 9053 + (u_spell_count('school': 'SYLPH') * 4291) + (u_skill('gramarye') * 7294) ) * scaling_factor(u_val('perception') )"
+      ]
+    },
+    "max_duration": {
+      "math": [
+        "( 28136 + (u_spell_count('school': 'SYLPH') * 7813) + (u_skill('gramarye') * 17169) ) * scaling_factor(u_val('perception') )"
+      ]
+    },
+    "min_range": 1,
+    "max_range": 1,
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (350 + (u_spell_count('school': 'SYLPH') * -1.9) + (u_skill('gramarye') * -3.6) ), 225)" ] },
+    "base_energy_cost": { "math": [ "max( (650 + (u_spell_count('school': 'SYLPH') * -3.9) + (u_skill('gramarye') * -6.9) ), 400)" ] }
+  },
+  {
+    "id": "sylph_massive_lightning_bolt_spell",
+    "type": "SPELL",
+    "name": "Fist of Heaven's Fury",
+    "description": "Call down a thundering lightning bolt to blast your enemies with the fury of the heavens.",
+    "message": "Lightning crashes down from the heavens!",
+    "valid_targets": [ "hostile", "ground", "ally" ],
+    "caster_condition": "u_is_outside",
+    "caster_condition_fail_message": "You must be outdoors to cast Fist of Heaven's Fury.",
+    "difficulty": 9,
+    "max_level": 15,
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "flags": [ "VERBAL", "SOMATIC", "LOUD", "RANDOM_DAMAGE", "RANDOM_DURATION" ],
+    "effect": "attack",
+    "effect_str": "downed",
+    "extra_effects": [
+      { "id": "sylph_massive_lightning_bolt_spell_real_ter_transform", "hit_self": false },
+      { "id": "sylph_massive_lightning_bolt_spell_real_ter_transform_center", "hit_self": false },
+      { "id": "sylph_massive_lightning_bolt_spell_real_push_enemies", "hit_self": false },
+      { "id": "sylph_massive_lightning_bolt_spell_real_push_enemies", "hit_self": false },
+      { "id": "sylph_massive_lightning_bolt_spell_real_push_enemies", "hit_self": false }
+    ],
+    "shape": "blast",
+    "damage_type": "electric",
+    "min_damage": {
+      "math": [
+        "(25 + (u_spell_count('school': 'SYLPH') * 1.2) + (u_skill('gramarye') * 3.6) ) * scaling_factor(u_val('intelligence') )"
+      ]
+    },
+    "max_damage": {
+      "math": [
+        "(85 + (u_spell_count('school': 'SYLPH') * 2.8) + (u_skill('gramarye') * 5.9) ) * scaling_factor(u_val('intelligence') )"
+      ]
+    },
+    "min_range": { "math": [ "min( (4 + (u_spell_count('school': 'SYLPH') * 0.6) + (u_skill('gramarye') * 1.3) ), 50)" ] },
+    "max_range": { "math": [ "min( (4 + (u_spell_count('school': 'SYLPH') * 0.6) + (u_skill('gramarye') * 1.3) ), 50)" ] },
+    "min_aoe": 2,
+    "max_aoe": 2,
+    "min_duration": 100,
+    "max_duration": 300,
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (250 + (u_spell_count('school': 'SYLPH') * -1.2) + (u_skill('gramarye') * -3.1) ), 125)" ] },
+    "base_energy_cost": { "math": [ "max( (1000 + (u_spell_count('school': 'SYLPH') * -2.6) + (u_skill('gramarye') * -4.2) ), 750)" ] },
+    "field_id": "fd_electricity",
+    "min_field_intensity": 3,
+    "max_field_intensity": 7,
+    "field_chance": 1,
+    "sound_type": "combat",
+    "sound_description": "zzzzaaaaaapp!",
+    "learn_spells": { "sylph_avatar_of_the_storm_spell": 5 }
+  },
+  {
+    "id": "sylph_massive_lightning_bolt_spell_real_ter_transform",
+    "type": "SPELL",
+    "name": { "str": "Fist of Heaven's Fury Ter Transform 1", "//~": "NO_I18N" },
+    "description": {
+      "str": "The actual spell that casts the Fist of Heaven's Fury crater.  It's a bug if you have it directly.",
+      "//~": "NO_I18N"
+    },
+    "message": "",
+    "teachable": false,
+    "valid_targets": [ "ground" ],
+    "flags": [ "LOUD" ],
+    "effect": "ter_transform",
+    "effect_str": "ter_sylph_massive_lightning",
+    "shape": "blast",
+    "min_range": 50,
+    "max_range": 50,
+    "min_aoe": 1,
+    "max_aoe": 1
+  },
+  {
+    "id": "sylph_massive_lightning_bolt_spell_real_ter_transform_center",
+    "type": "SPELL",
+    "name": { "str": "Fist of Heaven's Fury Ter Transform 2", "//~": "NO_I18N" },
+    "description": {
+      "str": "The actual spell that casts the Fist of Heaven's Fury crater.  It's a bug if you have it directly.",
+      "//~": "NO_I18N"
+    },
+    "message": "",
+    "teachable": false,
+    "valid_targets": [ "ground" ],
+    "flags": [ "LOUD" ],
+    "effect": "ter_transform",
+    "effect_str": "ter_sylph_massive_lightning",
+    "shape": "blast",
+    "min_range": 50,
+    "max_range": 50
+  },
+  {
+    "id": "sylph_massive_lightning_bolt_spell_real_start_fire",
+    "type": "SPELL",
+    "name": { "str": "Fist of Heaven's Fury Monster Push", "//~": "NO_I18N" },
+    "description": { "str": "The actual spell that casts the Fist of Heaven's Fury fire.  It's a bug if you have it.", "//~": "NO_I18N" },
+    "message": "",
+    "teachable": false,
+    "valid_targets": [ "ground" ],
+    "flags": [ "NO_EXPLOSION_SFX" ],
+    "effect": "area_pull",
+    "shape": "blast",
+    "min_range": 50,
+    "max_range": 50,
+    "field_id": "fd_fire",
+    "min_field_intensity": 3,
+    "max_field_intensity": 3,
+    "field_chance": 1
+  },
+  {
+    "id": "sylph_massive_lightning_bolt_spell_real_push_enemies",
+    "type": "SPELL",
+    "name": { "str": "Fist of Heaven's Fury Monster Push", "//~": "NO_I18N" },
+    "description": { "str": "The actual spell that casts the Fist of Heaven's Fury shove.  It's a bug if you have it.", "//~": "NO_I18N" },
+    "message": "",
+    "teachable": false,
+    "valid_targets": [ "ground", "hostile" ],
+    "flags": [ "NO_EXPLOSION_SFX", "RANDOM_AOE" ],
+    "effect": "area_push",
+    "shape": "blast",
+    "min_range": 50,
+    "max_range": 50,
+    "min_aoe": 1,
+    "max_aoe": 4
+  },
+  {
+    "id": "sylph_avatar_of_the_storm_spell",
+    "type": "SPELL",
+    "name": "Avatar of the Storm",
+    "description": "Unleah the pure fury of the thunderstorm, surroudning yourself with an aura of crackling lightning.  The lightning does not discriminate between friend and foe.  Reweave the spell to calm the lightnings.",
+    "message": "",
+    "valid_targets": [ "self" ],
+    "skill": "gramarye",
+    "teachable": false,
+    "spell_class": "SYLPH",
+    "flags": [ "VERBAL", "SOMATIC", "NO_LEGS" ],
+    "difficulty": 10,
+    "max_level": 15,
+    "effect": "effect_on_condition",
+    "effect_str": "EOC_SYLPH_AVATAR_OF_THE_STORM_INITIATE",
+    "shape": "blast",
+    "min_duration": {
+      "math": [
+        "( 2502 + (u_spell_count('school': 'SYLPH') * 1823) + (u_skill('gramarye') * 3130) ) * scaling_factor(u_val('intelligence') )"
+      ]
+    },
+    "max_duration": {
+      "math": [
+        "( 7601 + (u_spell_count('school': 'SYLPH') * 3156) + (u_skill('gramarye') * 6291) ) * scaling_factor(u_val('perception') )"
+      ]
+    },
+    "magic_type": "xedra_sylph_magick",
+    "base_casting_time": { "math": [ "max( (350 + (u_spell_count('school': 'SYLPH') * -1.9) + (u_skill('gramarye') * -3.6) ), 225)" ] },
+    "base_energy_cost": {
+      "math": [
+        "u_effect_intensity('effect_sylph_avatar_of_the_storm') > -1 ? 150 : max( (1200 + (u_spell_count('school': 'SYLPH') * -6.6) + (u_skill('gramarye') * -12.8) ), 800)"
+      ]
+    }
+  },
+  {
+    "id": "sylph_wind_translocation_spell",
+    "type": "SPELL",
+    "name": "Going Wither the Wind May Lead",
+    "description": "The wind blows where it will, through fences and open windows, across fields and over rivers  The Sylph can blow with it, traveling high above the earth and alighting on a location they have previously been.",
+    "teachable": false,
+    "valid_targets": [ "self" ],
+    "spell_class": "SYLPH",
+    "skill": "gramarye",
+    "flags": [ "VERBAL", "SOMATIC" ],
+    "difficulty": 9,
+    "max_level": 15,
+    "effect": "effect_on_condition",
+    "effect_str": "EOC_SYLPH_WIND_TRANSLOCATE_CHECK",
+    "shape": "blast",
+    "magic_type": "xedra_sylph_magick",
+    "base_energy_cost": 1500,
+    "base_casting_time": 30000
+  },
+  {
+    "id": "sylph_wind_translocation_attune",
+    "type": "SPELL",
+    "name": "Going Wither the Wind May Lead Attunement",
+    "description": "Attune to a location for later traveling.  You must attune high above the earth and outdoors.",
+    "teachable": false,
+    "valid_targets": [ "ground" ],
+    "caster_condition": { "and": [ "u_is_outside", { "math": [ "u_val('pos_z') >= 3" ] } ] },
+    "caster_condition_fail_message": "You must be outdoors and high above the earth to cast this spell.",
+    "spell_class": "SYLPH",
+    "skill": "gramarye",
+    "flags": [ "VERBAL", "SOMATIC", "NO_FAIL" ],
+    "difficulty": 1,
+    "max_level": 1,
+    "effect": "ter_transform",
+    "effect_str": "ter_sylph_translocate_location_attune",
+    "shape": "blast",
+    "min_range": 1,
+    "magic_type": "xedra_sylph_magick",
+    "base_energy_cost": 0,
+    "base_casting_time": { "math": [ "max( (2880000 + (u_spell_count('school': 'SYLPH') * 59341) + (u_skill('gramarye') * -98963) ), 180000)" ] }
+  }
+]

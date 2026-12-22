@@ -1200,10 +1200,6 @@ class map
         // floor cache and its rebuild check both read this one list
         bool has_floor_gap_flag( const ter_t &terrain ) const;
 
-        // Returns true if a and b are on matching stairs connecting them
-        // across exactly one z-level (one has GOES_UP, the other GOES_DOWN).
-        bool on_matching_stairs( const tripoint_bub_ms &a, const tripoint_bub_ms &b ) const;
-
         // Bashable
         /** Returns true if there is a bashable vehicle part or the furn/terrain is bashable at p */
         bool is_bashable( const tripoint_bub_ms &p, bool allow_floor = false ) const;

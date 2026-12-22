@@ -1749,7 +1749,7 @@ static void fire()
         add_msg( m_info, _( "You can't use reach attacks while forcing yourself to fight unarmed." ) );
         return;
     }
-    if( weapon && !weapon->is_gun() && weapon->current_reach_range( you ).first > 1 ) {
+    if( weapon && !weapon->is_gun() && weapon->current_reach_range( you ) > 1 ) {
         reach_attack( you );
         return;
     }

@@ -243,25 +243,6 @@ int map::climb_difficulty( const tripoint_bub_ms &p ) const
     return std::max( 0, best_difficulty - blocks_movement );
 }
 
-bool map::on_matching_stairs( const tripoint_bub_ms &a, const tripoint_bub_ms &b ) const
-{
-    if( a.xy() != b.xy() ) {
-        return false;
-    }
-    const int dz = b.z() - a.z();
-    if( std::abs( dz ) != 1 ) {
-        return false;
-    }
-    const tripoint_bub_ms &lower = dz > 0 ? a : b;
-    const tripoint_bub_ms &upper = dz > 0 ? b : a;
-    if( has_flag( ter_furn_flag::TFLAG_DIFFICULT_Z, lower ) ||
-        has_flag( ter_furn_flag::TFLAG_DIFFICULT_Z, upper ) ) {
-        return false;
-    }
-    return has_flag( ter_furn_flag::TFLAG_GOES_UP, lower ) &&
-           has_flag( ter_furn_flag::TFLAG_GOES_DOWN, upper );
-}
-
 void map::make_rubble( const tripoint_bub_ms &p, const furn_id &rubble_type, const bool items,
                        const ter_id &floor_type, bool overwrite )
 {

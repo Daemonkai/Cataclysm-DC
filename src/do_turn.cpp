@@ -846,16 +846,6 @@ bool game::do_turn()
         u.check_and_recover_morale();
     }
 
-    if( calendar::once_every( 1_days ) ) {
-        cata_timer player_mod_trauma_timer( "player_mod_trauma" );
-        u.mod_trauma( -1 );
-        for( npc &guy : all_npcs() ) {
-            cata_timer npc_mod_trauma_timer( string_format( "process_npc_mod_trauma for: %s",
-                                             guy.get_name() ) );
-            guy.mod_trauma( -1 );
-        }
-    }
-
     {
         cata_timer sfx_timer( "sfx" );
         if( !u.is_deaf() ) {

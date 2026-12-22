@@ -132,7 +132,6 @@ void clear_character( Character &dummy, bool skip_nutrition )
     dummy.set_speed_bonus( 0 );
     dummy.set_sleep_deprivation( 0 );
     dummy.set_moves( 0 );
-    dummy.set_trauma( 0 );
     dummy.oxygen = dummy.get_oxygen_max();
     for( const proficiency_id &prof : dummy.known_proficiencies() ) {
         dummy.lose_proficiency( prof, true );
@@ -228,7 +227,6 @@ void arm_shooter( Character &shooter, const itype_id &gun_type,
 void clear_avatar()
 {
     avatar &avatar = get_avatar();
-    g->clear_kill_tracker();
     clear_character( avatar );
     avatar.grab( object_type::NONE );
     avatar.clear_identified();

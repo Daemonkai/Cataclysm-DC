@@ -571,14 +571,6 @@ class Character : public Creature, public visitable
         int int_max;
         int per_max;
 
-        // A simple counter for how much trauma has been experienced. One point here is worth the same amount as one "guilt kill".
-        // This value is added to "deadening" from guilt kills to get the total amount of deadening a character has.
-        // A traumatic event may increase this counter by more than one!
-        int trauma_counter = 0;
-
-        // Prevents trauma from going negative or exceeding its defined maximum.
-        void clamp_trauma();
-
     public:
         // Used to display pain penalties
         int ppen_str;
@@ -586,10 +578,6 @@ class Character : public Creature, public visitable
         int ppen_int;
         int ppen_per;
         int ppen_spd;
-
-        int get_trauma() const;
-        void mod_trauma( int amt );
-        void set_trauma( int amt );
 
         // Legacy value, used by several mods via eoc.
         int kill_xp = 0;
@@ -3657,8 +3645,6 @@ class Character : public Creature, public visitable
         void update_morale();
         /** Ensures persistent morale effects are up-to-date */
         void apply_persistent_morale();
-        // From guilt kills, etc.
-        double get_modifier_for_ALL_morale() const;
         // the morale penalty for hoarders
         void hoarder_morale_penalty();
         /** Used to apply morale modifications from food and medication **/

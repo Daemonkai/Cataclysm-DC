@@ -114,6 +114,17 @@ TEST_CASE( "jackhammers_break_walls", "[fork]" )
     guy.cancel_activity();
 }
 
+TEST_CASE( "stats_are_not_capped", "[fork]" )
+{
+    clear_avatar();
+    Character &guy = get_player_character();
+    guy.set_str_base( 30 );
+    CHECK( guy.get_str_base() == 30 );
+    guy.mod_str_bonus( 30 );
+    CHECK( guy.get_str() == 60 );
+    clear_avatar();
+}
+
 TEST_CASE( "zombie_parts_are_useful", "[fork]" )
 {
     CHECK( drops( harvest_list_zombie_humanoid, "sinew" ) );

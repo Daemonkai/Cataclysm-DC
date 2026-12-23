@@ -19,7 +19,9 @@
 #include "json_loader.h"
 #include "map.h"
 #include "map_helpers.h"
+#include "mapbuffer.h"
 #include "options.h"
+#include "overmapbuffer.h"
 #include "player_activity.h"
 #include "player_helpers.h"
 #include "point.h"
@@ -145,6 +147,9 @@ TEST_CASE( "saving_works_after_loading_again", "[.][fork]" )
     clear_map();
     g->save_is_dirty = true;
     CHECK_FALSE( g->save() );
+    // like leaving a game
+    MAPBUFFER.clear();
+    overmap_buffer.clear();
     g->setup();
     CHECK_FALSE( g->save_is_dirty );
 }

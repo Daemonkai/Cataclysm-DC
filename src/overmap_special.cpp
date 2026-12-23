@@ -16,6 +16,7 @@
 #include "enum_conversions.h"
 #include "generic_factory.h"
 #include "mod_tracker.h"
+#include "options.h"
 #include "string_formatter.h"
 #include "talker.h"
 
@@ -189,7 +190,7 @@ bool overmap_special::can_spawn( int city_size ) const
         return false;
     }
 
-    return city_size != 0 || get_constraints().city_size.min <= city_size;
+    return city_size != 0 || !requires_city();
 }
 
 bool overmap_special::requires_city() const
@@ -354,6 +355,13 @@ void overmap_special::load( const JsonObject &jo, const std::string_view src )
 
 void overmap_special::finalize()
 {
+    // If the whole world has smaller cities, smaller ones are good enough for the big places too.
+    // Otherwise there's no evac shelter to start in and quests can't find their targets.
+    const int city_size = get_option<int>( "CITY_SIZE" );
+    if( city_size < 8 ) {
+        int &needed = constraints_.city_size.min;
+        needed = std::min( needed, std::max( 1, needed * city_size / 8 ) );
+    }
     const_cast<overmap_special_data &>( *data_ ).finalize(
         "overmap special " + id.str(), default_locations_ );
 }

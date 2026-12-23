@@ -788,8 +788,9 @@ void Character::load( const JsonObject &data )
     data.read( "stim", stim );
     data.read( "stamina", stamina );
 
-    //legacy value, maintained until kill_xp dependency removed from in-repo mods
+    // stats through kills, kill_xp is used by other mods too
     data.read( "kill_xp", kill_xp );
+    data.read( "spent_upgrade_points", spent_upgrade_points );
 
     data.read( "moncams", moncams );
 
@@ -1294,8 +1295,9 @@ void Character::store( JsonOut &json ) const
     json.member( "type_of_scent", type_of_scent );
     json.member( "focus_pool", focus_pool );
 
-    //legacy value, maintained until kill_xp dependency removed from in-repo mods
+    // stats through kills, kill_xp is used by other mods too
     json.member( "kill_xp", kill_xp );
+    json.member( "spent_upgrade_points", spent_upgrade_points );
 
     // breathing
     json.member( "underwater", underwater );

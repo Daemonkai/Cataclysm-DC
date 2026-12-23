@@ -250,17 +250,20 @@ static int trait_point_pool()
 {
     return get_option<int>( "INITIAL_TRAIT_POINTS" );
 }
+// The starting traits granted by scenarios, professions and hobbies cost nothing
+static bool is_free_trait( const Character &u, const trait_id &tr )
+{
+    return get_scenario()->is_locked_trait( tr ) || u.prof->is_locked_trait( tr ) ||
+    std::any_of( u.hobbies.begin(), u.hobbies.end(), [&tr]( const profession * hobby ) {
+        return hobby->is_locked_trait( tr );
+    } );
+}
+
 static int trait_points_used( const Character &u )
 {
     int used = 0;
     for( trait_id cur_trait : u.get_mutations( true ) ) {
-        bool locked = get_scenario()->is_locked_trait( cur_trait )
-                      || u.prof->is_locked_trait( cur_trait );
-        for( const profession *hobby : u.hobbies ) {
-            locked = locked || hobby->is_locked_trait( cur_trait );
-        }
-        if( locked ) {
-            // The starting traits granted by scenarios, professions and hobbies cost nothing
+        if( is_free_trait( u, cur_trait ) ) {
             continue;
         }
         const mutation_branch &mdata = cur_trait.obj();
@@ -373,8 +376,10 @@ std::string char_creation::trait_limit_problem( const Character &u, const trait_
     int good = std::max( added->points, 0 );
     int bad = std::max( -added->points, 0 );
     for( const trait_id &tr : u.get_mutations() ) {
-        good += std::max( tr->points, 0 );
-        bad += std::max( -tr->points, 0 );
+        if( !is_free_trait( u, tr ) ) {
+            good += std::max( tr->points, 0 );
+            bad += std::max( -tr->points, 0 );
+        }
     }
     if( added->points > 0 && good > max_trait_points ) {
         return string_format( n_gettext( "Sorry, but you can only take %d point of advantages.",

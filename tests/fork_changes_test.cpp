@@ -64,6 +64,7 @@ static const option_slider_id world_forests( "world_forests" );
 static const option_slider_id world_random_npcs( "world_random_npcs" );
 
 static const profession_id profession_archaeologist( "archaeologist" );
+static const profession_id profession_death_row_convict( "death_row_convict" );
 static const profession_id profession_millionaire( "millionaire" );
 
 static const region_settings_city_id region_settings_city_default( "default" );
@@ -305,6 +306,14 @@ TEST_CASE( "point_pools_limit_new_characters", "[fork][creation]" )
     CHECK( char_creation::trait_limit_problem( guy, trait_KILLER, pool_type::FREEFORM ).empty() );
     CHECK_FALSE( char_creation::trait_limit_problem( guy, trait_KILLER, pool_type::ONE_POOL ).empty() );
     CHECK( char_creation::trait_limit_problem( guy, trait_ANIMALEMPATH, pool_type::ONE_POOL ).empty() );
+
+    // the convict gets Killer Drive for free
+    guy.prof = &profession_death_row_convict.obj();
+    guy.toggle_trait( trait_KILLER );
+    CHECK( char_creation::trait_limit_problem( guy, trait_ANIMALEMPATH, pool_type::ONE_POOL ).empty() );
+    guy.prof = profession::generic();
+    CHECK_FALSE( char_creation::trait_limit_problem( guy, trait_ANIMALEMPATH,
+                 pool_type::ONE_POOL ).empty() );
     clear_avatar();
 }
 

@@ -26,6 +26,7 @@
 #include "map_helpers.h"
 #include "map_helpers_tests.h"
 #include "mapbuffer.h"
+#include "messages.h"
 #include "monster.h"
 #include "mutation.h"
 #include "options.h"
@@ -221,7 +222,9 @@ TEST_CASE( "city_and_forest_options_change_the_normal_region", "[fork][creation]
 TEST_CASE( "creation_options_shape_the_world", "[.][fork][creation]" )
 {
     overmap_buffer.clear();
+    Messages::clear_messages();
     int forests = 0;
+    int shelters = 0;
     int cities = 0;
     int city_sizes = 0;
     const int overmaps = 2;
@@ -231,6 +234,7 @@ TEST_CASE( "creation_options_shape_the_world", "[.][fork][creation]" )
             for( int y = 0; y < OMAPY; y++ ) {
                 const std::string ter = om.ter( { x, y, 0 } ).id().str();
                 forests += ter.compare( 0, 6, "forest" ) == 0;
+                shelters += ter.compare( 0, 8, "shelter_" ) == 0 || ter == "shelter";
             }
         }
         cities += om.cities.size();
@@ -239,16 +243,24 @@ TEST_CASE( "creation_options_shape_the_world", "[.][fork][creation]" )
         }
     }
     WARN( "forest " << 100 * forests / ( overmaps * OMAPX * OMAPY ) << "%, cities " << cities <<
-          ", sizes together " << city_sizes );
+          ", sizes together " << city_sizes << ", shelters " << shelters << ", overmaps " <<
+          overmap_buffer.get_overmap_count() );
+    for( const std::pair<std::string, std::string> &msg : Messages::recent_messages( 1000 ) ) {
+        if( msg.second.find( "could not be placed" ) != std::string::npos ) {
+            FAIL_CHECK( msg.second );
+        }
+    }
     if( get_option<int>( "CITY_SIZE" ) == 0 ) {
         CHECK( cities == 0 );
-    } else if( get_option<int>( "FOREST_SIZE" ) <= 8 ) {
+    } else {
         CHECK( cities > 0 );
+        CHECK( shelters > 0 );
     }
     if( get_option<int>( "FOREST_SIZE" ) == 0 ) {
-        CHECK( forests < OMAPX );
+        // some places bring a few trees along
+        CHECK( forests < 10 * OMAPX );
     } else {
-        CHECK( forests > OMAPX );
+        CHECK( forests > 10 * OMAPX );
     }
     overmap_buffer.clear();
 }
@@ -258,6 +270,7 @@ TEST_CASE( "skill_rust_can_be_switched_off", "[fork][creation][skill]" )
     clear_avatar();
     Character &guy = get_player_character();
     const auto level_after_a_year = [&guy]( const std::string & rust ) {
+        clear_avatar();
         override_option opt( "SKILL_RUST", rust );
         guy.set_skill_level( skill_melee, 3 );
         restore_on_out_of_scope restore_turn( calendar::turn );
@@ -273,7 +286,9 @@ TEST_CASE( "skill_rust_can_be_switched_off", "[fork][creation][skill]" )
     CHECK( vanilla.first < 3 );
     CHECK( vanilla.second > 0 );
     CHECK( level_after_a_year( "capped" ).first == 3 );
-    CHECK( level_after_a_year( "off" ) == std::make_pair( 3, 0 ) );
+    const std::pair<int, int> off = level_after_a_year( "off" );
+    CHECK( off.first == 3 );
+    CHECK( off.second == 0 );
     clear_avatar();
 }
 

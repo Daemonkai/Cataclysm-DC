@@ -3948,6 +3948,7 @@
     "changes_to": [ "ADRENALINE2" ],
     "threshreq": [ "THRESH_BEAST", "THRESH_CHIMERA" ],
     "points": 1,
+    "starting_trait": true,
     "vitamin_cost": 60
   },
   {
@@ -7127,6 +7128,7 @@
     "types": [ "ANIMAL_EMPATHY" ],
     "changes_to": [ "ANIMALEMPATH2" ],
     "points": 1,
+    "starting_trait": true,
     "vitamin_cost": 60,
     "flags": [ "ANIMALEMPATH" ]
   },
@@ -7151,6 +7153,7 @@
     "types": [ "ANIMAL_EMPATHY" ],
     "changes_to": [ "ANIMALDISCORD2" ],
     "points": -1,
+    "starting_trait": true,
     "vitamin_cost": 60,
     "flags": [ "ANIMALDISCORD" ]
   },

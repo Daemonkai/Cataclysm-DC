@@ -7,6 +7,7 @@
     "category": [ "CHIROPTERAN" ],
     "types": [ "ARMOR" ],
     "points": -1,
+    "starting_trait": true,
     "vitamin_cost": 60,
     "armor": [ { "part_types": [ "torso", "head", "arm", "hand", "leg", "foot", "mouth", "tail" ], "cut": -1, "bash": -1 } ]
   },
@@ -18,6 +19,7 @@
     "category": [ "LIZARD", "CATTLE", "CHIMERA", "RAPTOR", "GASTROPOD", "CEPHALOPOD" ],
     "types": [ "ARMOR" ],
     "points": 1,
+    "starting_trait": true,
     "vitamin_cost": 60,
     "armor": [ { "part_types": [ "torso", "head", "arm", "hand", "leg", "foot", "mouth", "tail" ], "cut": 1, "bash": 1 } ]
   },

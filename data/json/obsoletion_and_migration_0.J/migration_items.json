@@ -845,13 +845,13 @@
   },
   {
     "type": "MIGRATION",
-    "id": "tallow_tainted",
-    "replace": "tallow"
+    "id": "tainted_kevlar",
+    "replace": "kevlar_patch"
   },
   {
     "type": "MIGRATION",
-    "id": "dry_meat_tainted",
-    "replace": "meat_tainted"
+    "id": "tainted_nomex",
+    "replace": "nomex"
   },
   {
     "type": "MIGRATION",

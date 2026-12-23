@@ -311,7 +311,7 @@ void main_menu::print_menu( const catacurses::window &w_open, int iSel, const po
         center_print( w_open, window_height - 2, c_yellow, vNewGameHints[sel2] );
     } else {
         center_print( w_open, window_height - 2, c_red,
-                      _( "Bugs?  Suggestions?  Use links in MOTD to report them." ) );
+                      _( "Bugs?  Suggestions?  See the MOTD." ) );
     }
 
     center_print( w_open, window_height - 1, c_light_cyan, string_format( _( "Tip of the day: %s" ),
@@ -430,7 +430,7 @@ void main_menu::init_windows()
 void main_menu::init_strings()
 {
     // ASCII Art
-    mmenu_title = load_file( PATH_INFO::title( current_holiday ), _( "Cataclysm: Dark Days Ahead" ) );
+    mmenu_title = load_file( PATH_INFO::title( current_holiday ), _( "Cataclysm: Director's Cut" ) );
     // MOTD
     auto motd = load_file( PATH_INFO::motd(), _( "No message today." ) );
 

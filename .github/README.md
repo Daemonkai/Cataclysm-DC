@@ -4,6 +4,10 @@ CDC is a fork of Cataclysm: Dark Days Ahead, kept up to date with the latest exp
 
 Currently based on upstream <!-- base -->[c1878b6](https://github.com/CleverRaven/Cataclysm-DDA/commit/c1878b6cec3bfffc754ca74dc233ce0be771d4d8)<!-- /base -->.
 
+## Download
+
+Windows builds are on the [releases page](https://github.com/Daemonkai/Cataclysm-DC/releases). Unzip into a new folder and run `cataclysm-tiles.exe`. Tilesets and sounds are included.
+
 ## What we threw out
 
 <!-- log -->

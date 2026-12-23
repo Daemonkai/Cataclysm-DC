@@ -1,29 +1,21 @@
 # The ASCII art must be 18 lines in height (6 lines per ascii art text line).
-# Max length of a line is 80 characters; the following line is for reference.
+# Max length of a line (excluding color tags) is 80 characters; the following line is for reference.
 ################################################################################
-<color_red> ▄<color_light_cyan>▓▓▓▓</color>▄   ▄▄▄     ▄<color_light_cyan>▓▓▓▓▓▓▓▓</color>▓ ▄<color_light_cyan>▓</color>▄      ▄<color_light_cyan>▓▓▓▓</color>▄  <color_light_cyan>▓▓</color>▓   ▓<color_light_cyan>▓▓</color>   <color_light_cyan>▓▓</color>▓  <color_light_cyan>▓▓▓▓</color>▄▄ <color_light_cyan>▓▓▓</color>▄▄<color_light_cyan>▓▓▓</color>▄
-<color_red>▒<color_light_cyan>▓▓</color>▀ ▀<color_light_cyan>▓</color>  ▒<color_light_cyan>▓▓▓▓</color>▄   ▓  <color_light_cyan>▓▓</color>▒ ▓▒▒<color_light_cyan>▓▓▓▓</color>▄   ▒<color_light_cyan>▓▓</color>▀ ▀<color_light_cyan>▓</color> ▓<color_light_cyan>▓▓</color>▒    ▒<color_light_cyan>▓▓</color>  <color_light_cyan>▓▓</color>▒▒<color_light_cyan>▓▓</color>    ▒▓<color_light_cyan>▓▓</color>▒▀<color_light_cyan>▓▓</color> <color_light_cyan>▓▓</color>▒
-<color_red>▒▓<color_light_cyan>▓</color>    ▄ ▒<color_light_cyan>▓▓</color>  ▀<color_light_cyan>▓</color>▄ ▒ ▓<color_light_cyan>▓▓</color>░ ▒░▒<color_light_cyan>▓▓</color>  ▀<color_light_cyan>▓</color>▄ ▒▓<color_light_cyan>▓</color>    ▄▒<color_light_cyan>▓▓</color>░     ▒<color_light_cyan>▓▓</color> <color_light_cyan>▓▓</color>░░ ▓<color_light_cyan>▓▓</color>▄  ▓<color_light_cyan>▓▓</color>    ▓<color_light_cyan>▓▓</color>░▒
-<color_red>▒▓▓▄ ▄<color_light_cyan>▓▓</color>▒░<color_light_cyan>▓▓</color>▄▄▄▄<color_light_cyan>▓▓</color>░ ▓<color_light_cyan>▓▓</color>▓ ░ ░<color_light_cyan>▓▓</color>▄▄▄▄<color_light_cyan>▓▓</color>▒▓▓▄ ▄<color_light_cyan>▓▓</color>▒<color_light_cyan>▓▓</color>░     ░ ▐<color_light_cyan>▓▓</color>▓░  ▒   <color_light_cyan>▓▓</color>▒<color_light_cyan>▓▓</color>    ▒<color_light_cyan>▓▓</color> ▓
-<color_red>▒ ▓<color_light_cyan>▓▓▓</color>▀ ░ ▓<color_light_cyan>▓</color>   ▓<color_light_cyan>▓▓</color>▒ ▒<color_light_cyan>▓▓</color>▒ ░  ▓<color_light_cyan>▓</color>   ▓<color_light_cyan>▓▓</color>▒ ▓<color_light_cyan>▓▓▓</color>▀ ░<color_light_cyan>▓▓▓▓▓▓</color>▒ ░ <color_light_cyan>▓▓</color>▒▓░▒<color_light_cyan>▓▓▓▓▓▓</color>▒▒<color_light_cyan>▓▓</color>▒   ░<color_light_cyan>▓▓</color>▒░
-<color_red>░ ░▒ ▒  ░ ▒▒   ▓▒<color_light_cyan>▓</color>░ ▒ ░░    ▒▒   ▓▒<color_light_cyan>▓</color>░ ░▒ ▒  ░ ▒░▓  ░  <color_light_cyan>▓▓</color>▒▒▒ ▒ ▒▓▒ ▒ ░ ▒░   ░  ░
-<color_red>  ░  ▒     ▒   ▒▒ ░   ░      ▒   ▒▒ ░ ░  ▒  ░ ░ ▒  ░▓<color_light_cyan>▓▓</color> ░▒░ ░ ░▒  ░ ░  ░      ░
-<color_red>░          ░   ▒    ░        ░   ▒  ░         ░ ░   ▒ ▒ ░░  ░  ░  ░ ░      ░
-<color_red>░ ░            ░  ░              ░  ░ ░         ░  ░░ ░           ░        ░
-<color_red>░   ▓<color_light_blue>▓▓▓▓▓</color>▄  ▄▄▄       <color_light_blue>▓▓</color>▀<color_light_blue>▓▓▓</color>   <color_light_blue>▓▓</color> ▄<color_light_blue>▓</color>▀   ▓<color_light_blue>▓▓▓▓▓</color>▄  ▄▄▄░    ▓<color_light_blue>▓▓</color>   <color_light_blue>▓▓</color>▓  <color_light_blue>▓▓▓▓▓</color>▄
-<color_red>    ▒<color_light_blue>▓▓</color>▀ <color_light_blue>▓▓</color>▌▒<color_light_blue>▓▓▓▓</color>▄    ▓<color_light_blue>▓▓</color> ▒ <color_light_blue>▓▓</color>▒ <color_light_blue>▓▓</color>▄<color_light_blue>▓</color>▒    ▒<color_light_blue>▓▓</color>▀ <color_light_blue>▓▓</color>▌▒<color_light_blue>▓▓▓▓</color>▄    ▒<color_light_blue>▓▓</color>  <color_light_blue>▓▓</color>▒▒<color_light_blue>▓▓</color>    ▒
-<color_red>    ░<color_light_blue>▓▓</color>   <color_light_blue>▓</color>▌▒<color_light_blue>▓▓</color>  ▀<color_light_blue>▓</color>▄  ▓<color_light_blue>▓▓</color> ░▄<color_light_blue>▓</color> ▒▓<color_light_blue>▓▓▓</color>▄░    ░<color_light_blue>▓▓</color>   <color_light_blue>▓</color>▌▒<color_light_blue>▓▓</color>  ▀<color_light_blue>▓</color>▄   ▒<color_light_blue>▓▓</color> <color_light_blue>▓▓</color>░░ ▓<color_light_blue>▓▓</color>▄
-<color_red>    ░▓<color_light_blue>▓</color>▄   ▌░<color_light_blue>▓▓</color>▄▄▄▄<color_light_blue>▓▓</color> ▒<color_light_blue>▓▓</color>▀▀<color_light_blue>▓</color>▄  ▓<color_light_blue>▓▓</color> <color_light_blue>▓</color>▄    ░▓<color_light_blue>▓</color>▄   ▌░<color_light_blue>▓▓</color>▄▄▄▄<color_light_blue>▓▓</color>  ░ ▐<color_light_blue>▓▓</color>▓░  ▒   <color_light_blue>▓▓</color>▒
-<color_red>    ░▒<color_light_blue>▓▓▓▓</color>▓  ▓<color_light_blue>▓</color>   ▓<color_light_blue>▓▓</color>▒░<color_light_blue>▓▓</color>▓ ▒<color_light_blue>▓▓</color>▒▒<color_light_blue>▓▓</color>▒ <color_light_blue>▓</color>▄   ░▒<color_light_blue>▓▓▓▓</color>▓  ▓<color_light_blue>▓</color>   ▓<color_light_blue>▓▓</color>▒ ░ <color_light_blue>▓▓</color>▒▓░▒<color_light_blue>▓▓▓▓▓▓</color>▒▒
-<color_red>     ▒▒▓  ▒  ▒▒   ▓▒<color_light_blue>▓</color>░░ ▒▓ ░▒▓░▒ ▒▒ ▓▒    ▒▒▓  ▒  ▒▒   ▓▒<color_light_blue>▓</color>░  <color_light_blue>▓▓</color>▒▒▒ ▒ ▒▓▒ ▒ ░
-<color_red>     ░ ▒  ▒   ▒   ▒▒ ░  ░▒ ░ ▒░░ ░▒ ▒░    ░ ▒  ▒   ▒   ▒▒ ░▓<color_light_blue>▓▓</color> ░▒░ ░ ░▒  ░ ░
-<color_red>     ░ ░  ░   ░   ▒     ░░   ░ ░ ░░ ░     ░ ░  ░   ░   ▒   ▒ ▒ ░░  ░  ░  ░
-<color_red>       ░          ░▄▄▄   ░   <color_light_blue>▓▓</color>░ <color_light_blue>▓▓</color> ▓<color_light_blue>▓▓▓▓▓</color> ▄▄▄      ▓<color_light_blue>▓▓▓▓▓</color>▄░ ░           ░
-<color_red>     ░            ▒<color_light_blue>▓▓▓▓</color>▄    ▓<color_light_blue>▓▓</color>░ <color_light_blue>▓▓</color>▒▓<color_light_blue>▓</color>   ▀▒<color_light_blue>▓▓▓▓</color>▄    ▒<color_light_blue>▓▓</color>▀ <color_light_blue>▓▓</color>▌ ░
-<color_red>                  ▒<color_light_blue>▓▓</color>  ▀<color_light_blue>▓</color>▄  ▒<color_light_blue>▓▓</color>▀▀<color_light_blue>▓▓</color>░▒<color_light_blue>▓▓▓</color>  ▒<color_light_blue>▓▓</color>  ▀<color_light_blue>▓</color>▄  ░<color_light_blue>▓▓</color>   <color_light_blue>▓</color>▌
-<color_red>                  ░<color_light_blue>▓▓</color>▄▄▄▄<color_light_blue>▓▓</color> ░▓<color_light_blue>▓</color> ░<color_light_blue>▓▓</color> ▒▓<color_light_blue>▓</color>  ▄░<color_light_blue>▓▓</color>▄▄▄▄<color_light_blue>▓▓</color> ░▓<color_light_blue>▓</color>▄   ▌
-<color_red>                   ▓<color_light_blue>▓</color>   ▓<color_light_blue>▓▓</color>▒░▓<color_light_blue>▓</color>▒░<color_light_blue>▓▓</color>▓░▒<color_light_blue>▓▓▓▓</color>▒▓<color_light_blue>▓</color>   ▓<color_light_blue>▓▓</color>▒░▒<color_light_blue>▓▓▓▓</color>▓
-<color_red>                   ▒▒   ▓▒<color_light_blue>▓</color>░ ▒ ░░▒░▒░░ ▒░ ░▒▒   ▓▒<color_light_blue>▓</color>░ ▒▒▓  ▒
-<color_red>                    ▒   ▒▒ ░ ▒ ░▒░ ░ ░ ░  ░ ▒   ▒▒ ░ ░ ▒  ▒
-<color_red>                    ░   ▒    ░  ░░ ░   ░    ░   ▒    ░ ░  ░
-<color_red>                        ░  ░ ░  ░  ░   ░  ░     ░  ░   ░
+   <color_light_red>_________            __                   .__</color>
+   <color_light_red>\_   ___ \ _____   _/  |_ _____     ____  |  |   ___.__   ______  _____</color>
+   <color_light_red>/    \  \/ \__  \  \   __\\__  \  _/ ___\ |  |  <   |  | /  ___/ /     \</color>
+   <color_light_red>\     \____ / __ \_ |  |   / __ \_\  \___ |  |__ \___  | \___ \ |  Y Y  \</color>
+    <color_light_red>\______  /(____  / |__|  (____  / \___  >|____/ / ____|/____  >|__|_|  /</color>
+           <color_light_red>\/      \/             \/      \/        \/          \/       \/</color>
+<color_brown>________    .__                             __                      /\</color>
+<color_brown>\______ \   |__| _______    ____    ____  _/  |_    ____  _______   )/   ______</color>
+ <color_brown>|    |  \  |  | \_  __ \ _/ __ \ _/ ___\ \   __\  /  _ \ \_  __ \      /  ___/</color>
+ <color_brown>|    `   \ |  |  |  | \/ \  ___/ \  \___  |  |   (  <_> ) |  | \/      \___ \</color>
+<color_brown>/_______  / |__|  |__|     \___  > \___  > |__|    \____/  |__|        /____  ></color>
+        <color_brown>\/                     \/      \/                                   \/</color>
+                          <color_brown>_________             __</color>
+                          <color_brown>\_   ___ \   __ __  _/  |_</color>
+                          <color_brown>/    \  \/  |  |  \ \   __\</color>
+                          <color_brown>\     \____ |  |  /  |  |</color>
+                           <color_brown>\______  / |____/   |__|</color>
+                                  <color_brown>\/</color>

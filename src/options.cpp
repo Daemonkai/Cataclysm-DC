@@ -3016,8 +3016,8 @@ void options_manager::add_options_world_default()
                       to_translation( "Options regarding character creation and growth." ) ),
     [&]( const std::string & page_id ) {
         add( "CHARACTER_POINT_POOLS", page_id, to_translation( "Character point pools" ),
-             to_translation( "Allowed point pools for character generation." ),
-        {   { "any", to_translation( "Any" ) }, { "one_pool", to_translation( "Single pool" ) },
+        to_translation( "Allowed point pools for character generation." ), {
+            { "any", to_translation( "Any" ) }, { "one_pool", to_translation( "Single pool" ) },
             { "multi_pool", to_translation( "Multiple pools" ) }, { "story_teller", to_translation( "Survivor" ) }
         }, "any"
            );

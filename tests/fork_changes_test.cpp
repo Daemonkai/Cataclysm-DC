@@ -455,7 +455,9 @@ TEST_CASE( "stats_mods_work", "[.][fork][stats_mods]" )
     CHECK( guy.get_speed_bonus() == normal_speed + 8 );
 
     const int normal_str = guy.get_str();
-    for( const skill_id &sk : { skill_bashing, skill_cutting, skill_melee, skill_throw } ) {
+    for( const skill_id &sk : {
+             skill_bashing, skill_cutting, skill_melee, skill_throw
+         } ) {
         guy.set_skill_level( sk, 10 );
     }
     guy.reset();

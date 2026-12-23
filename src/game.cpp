@@ -10485,7 +10485,9 @@ void game::perhaps_add_random_npc( bool ignore_spawn_timers_and_rates )
     }
     // Create a new NPC?
 
-    const double spawn_time = overmap_buffer.get_settings( u.pos_abs_omt() ).npc_spawn_time;
+    // regions without any NPCs have 0 here and stay that way, 4 is the usual number of days
+    const double spawn_time = overmap_buffer.get_settings( u.pos_abs_omt() ).npc_spawn_time *
+                              get_option<float>( "NPC_SPAWNTIME" ) / 4.0;
     if( !ignore_spawn_timers_and_rates && spawn_time == 0.0 ) {
         return;
     }

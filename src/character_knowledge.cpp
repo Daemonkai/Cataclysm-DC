@@ -30,6 +30,7 @@
 #include "messages.h"
 #include "monster.h"
 #include "mtype.h"
+#include "options.h"
 #include "pimpl.h"
 #include "rng.h"
 #include "skill.h"
@@ -254,6 +255,9 @@ bool Character::meets_skill_requirements( const construction &con ) const
 
 void Character::do_skill_rust()
 {
+    if( get_option<std::string>( "SKILL_RUST" ) == "off" ) {
+        return;
+    }
     for( std::pair<const skill_id, SkillLevel> &pair : *_skills ) {
         const Skill &aSkill = *pair.first;
         SkillLevel &skill_level_obj = pair.second;

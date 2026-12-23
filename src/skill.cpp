@@ -472,7 +472,7 @@ bool SkillLevel::rust( int rust_resist, float rust_multiplier )
         rust_amount = std::lround( rust_amount * ( std::max( ( 100 - rust_resist ), 0 ) / 100.0 ) );
     }
 
-    if( level() == 0 ) {
+    if( level() == 0 || get_option<std::string>( "SKILL_RUST" ) == "capped" ) {
         rust_amount = std::min( rust_amount, _exercise );
     }
 

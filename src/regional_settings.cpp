@@ -16,8 +16,13 @@
 #include "mapdata.h"
 #include "map_extras.h"
 #include "omdata.h"
+#include "options.h"
 #include "rng.h"
 #include "string_formatter.h"
+
+static const region_settings_city_id region_settings_city_default( "default" );
+
+static const region_settings_forest_id region_settings_forest_default( "default" );
 
 class mapgendata;
 
@@ -808,9 +813,34 @@ void region_settings_city::finalize()
                   city_spacing );
         city_size = std::clamp( city_spacing, 0, 8 );
     }
+    // Mods and dimensions with their own cities keep them, whatever the world options say.
+    if( id == region_settings_city_default ) {
+        const int size = get_option<int>( "CITY_SIZE" );
+        const int spacing = get_option<int>( "CITY_SPACING" );
+        city_size = size == 8 ? city_size : size;
+        city_spacing = spacing == 4 ? city_spacing : spacing;
+    }
     houses.finalize();
     shops.finalize();
     parks.finalize();
+}
+
+void region_settings_forest::finalize()
+{
+    if( id != region_settings_forest_default ) {
+        return;
+    }
+    const int size = get_option<int>( "FOREST_SIZE" );
+    if( size == 0 ) {
+        // the noise never gets above 1
+        noise_threshold_forest = noise_threshold_forest_thick = max_forest = 2;
+        return;
+    }
+    const double change = ( size - 8 ) * 0.025;
+    noise_threshold_forest -= change;
+    noise_threshold_forest_thick -= change;
+    // stop at the same amount of forest as usual in the far north
+    max_forest -= change > 0 ? change * 2 : change;
 }
 
 //these could be defined in the future
@@ -819,7 +849,6 @@ void forest_biome_terrain_dependent_furniture_new::finalize() {}
 void region_settings_river::finalize() {}
 void region_settings_lake::finalize() {}
 void region_settings_ocean::finalize() {}
-void region_settings_forest::finalize() {}
 void region_settings_ravine::finalize() {}
 void region_settings_terrain_furniture::finalize() {}
 void region_terrain_furniture::finalize() {}

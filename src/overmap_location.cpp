@@ -12,6 +12,8 @@
 #include "options.h"
 #include "rng.h"
 
+static const overmap_location_id overmap_location_field( "field" );
+
 static const oter_type_str_id oter_type_field( "field" );
 static const oter_type_str_id oter_type_forest( "forest" );
 static const oter_type_str_id oter_type_forest_thick( "forest_thick" );
@@ -85,9 +87,13 @@ void overmap_location::finalize()
         }
     }
     // A world without forests still gets the cabins, bunkers and so on.
-    if( get_option<int>( "FOREST_SIZE" ) == 0 &&
+    // And there's not enough open land between very big forests.
+    const int forest_size = get_option<int>( "FOREST_SIZE" );
+    if( forest_size == 0 &&
         ( terrains.count( oter_type_forest ) || terrains.count( oter_type_forest_thick ) ) ) {
         terrains.insert( oter_type_field );
+    } else if( forest_size > 8 && id == overmap_location_field ) {
+        terrains.insert( oter_type_forest );
     }
 }
 

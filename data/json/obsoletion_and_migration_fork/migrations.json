@@ -1,7 +1,28 @@
 [
-  { "type": "MIGRATION", "id": "improvised_frame", "replace": "frame" },
-  { "type": "vehicle_part_migration", "from": "improvised_frame", "to": "frame" },
-  { "type": "TRAIT_MIGRATION", "id": "NO_CBM_ALPHA", "remove": true },
-  { "type": "ter_furn_migration", "from_furn": "f_surgical_table", "to_furn": "f_lab_bench" },
-  { "type": "MIGRATION", "id": "tire_repair_kit", "replace": "duct_tape", "charges": 20 }
+  {
+    "type": "MIGRATION",
+    "id": "improvised_frame",
+    "replace": "frame"
+  },
+  {
+    "type": "vehicle_part_migration",
+    "from": "improvised_frame",
+    "to": "frame"
+  },
+  {
+    "type": "TRAIT_MIGRATION",
+    "id": "NO_CBM_ALPHA",
+    "remove": true
+  },
+  {
+    "type": "ter_furn_migration",
+    "from_furn": "f_surgical_table",
+    "to_furn": "f_lab_bench"
+  },
+  {
+    "type": "MIGRATION",
+    "id": "tire_repair_kit",
+    "replace": "duct_tape",
+    "charges": 20
+  }
 ]

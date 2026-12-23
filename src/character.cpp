@@ -96,6 +96,7 @@
 #include "rng.h"
 #include "scent_map.h"
 #include "skill.h"
+#include "skill_boost.h"
 #include "sounds.h"
 #include "stomach.h"
 #include "string_formatter.h"
@@ -3008,6 +3009,20 @@ void Character::normalize()
     oxygen = get_oxygen_max();
 }
 
+void Character::apply_skill_boost()
+{
+    for( const skill_boost &boost : skill_boost::get_all() ) {
+        float skill_total = 0;
+        for( const std::string &skill_str : boost.skills() ) {
+            skill_total += get_skill_level( skill_id( skill_str ) );
+        }
+        mod_stat( boost.stat(), boost.calc_bonus( skill_total ) );
+        if( boost.stat() == "str" ) {
+            recalc_hp();
+        }
+    }
+}
+
 std::pair<bodypart_id, int> Character::best_part_to_smash() const
 {
     std::pair<bodypart_id, int> best_part_to_smash = {bodypart_str_id::NULL_ID().id(), 0};
@@ -3081,6 +3096,8 @@ void Character::reset_stats()
     else if( get_str_base() <= 5 ) {
         mod_dodge_bonus( 1 );   // Bonus if we're small
     }
+
+    apply_skill_boost();
 }
 
 void Character::reset()

@@ -13,12 +13,6 @@
   },
   {
     "type": "mod_migration",
-    "//": "Removed in 0.I",
-    "id": "StatsThroughSkills",
-    "removal_reason": "Hardcode that enabled this was removed and it doesn't meet repo inclusion criteria, non-hardcoded alternatives are available out of repo."
-  },
-  {
-    "type": "mod_migration",
     "//": "Removed in 0.J",
     "id": "stats_through_kills",
     "removal_reason": "Does not meet repo requirements of offering a different, curated gameplay experience."

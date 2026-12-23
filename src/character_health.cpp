@@ -69,6 +69,7 @@
 #include "ret_val.h"
 #include "rng.h"
 #include "skill.h"
+#include "skill_boost.h"
 #include "sleep.h"
 #include "sounds.h"
 #include "stomach.h"
@@ -376,9 +377,19 @@ void Character::expose_to_disease( const diseasetype_id &dis_type )
 
 void Character::recalc_hp()
 {
+    int str_boost_val = 0;
+    std::optional<skill_boost> str_boost = skill_boost::get( "str" );
+    if( str_boost ) {
+        float skill_total = 0;
+        for( const std::string &skill_str : str_boost->skills() ) {
+            skill_total += get_skill_level( skill_id( skill_str ) );
+        }
+        str_boost_val = str_boost->calc_bonus( skill_total );
+    }
     // Mutated toughness stacks with starting, by design.
     float hp_mod = 1.0f + enchantment_cache->get_value_multiply( enchant_vals::mod::MAX_HP );
-    float hp_adjustment = enchantment_cache->get_value_add( enchant_vals::mod::MAX_HP );
+    float hp_adjustment = ( str_boost_val * 3 ) +
+                          enchantment_cache->get_value_add( enchant_vals::mod::MAX_HP );
     calc_all_parts_hp( hp_mod, hp_adjustment, get_str_base(), get_dex_base(), get_per_base(),
                        get_int_base(), get_lifestyle(), get_fat_to_hp() );
     cached_dead_state.reset();

@@ -822,6 +822,7 @@ static void draw_skills_tab( ui_adaptor &ui, const catacurses::window &w_skills,
             int exercise = level.knowledgeExperience();
             int level_num = level.knowledgeLevel();
             const bool can_train = level.can_train();
+            const bool training = level.isTraining();
             const bool skill_gap = level_num > level.level();
             const bool skill_small_gap = exercise > level.exercise();
             bool locked = false;
@@ -838,21 +839,21 @@ static void draw_skills_tab( ui_adaptor &ui, const catacurses::window &w_skills,
                 } else if( !can_train ) {
                     cstatus = h_white;
                 } else if( exercise >= 100 ) {
-                    cstatus = h_pink;
+                    cstatus = training ? h_pink : h_magenta;
                 } else if( skill_gap || skill_small_gap ) {
-                    cstatus = h_light_cyan;
+                    cstatus = training ? h_light_cyan : h_cyan;
                 } else {
-                    cstatus = h_light_blue;
+                    cstatus = training ? h_light_blue : h_blue;
                 }
             } else {
                 if( locked ) {
                     cstatus = c_yellow;
                 } else if( skill_gap || skill_small_gap ) {
-                    cstatus = c_light_cyan;
+                    cstatus = training ? c_light_cyan : c_cyan;
                 } else if( !can_train ) {
                     cstatus = c_white;
                 } else {
-                    cstatus = c_light_blue;
+                    cstatus = training ? c_light_blue : c_blue;
                 }
             }
             mvwprintz( w_skills, point( 1, y_pos ), cstatus, "%s:", aSkill->name() );
@@ -953,6 +954,15 @@ static void draw_skills_info( const catacurses::window &w_info, const Character 
                 }
                 info_text = string_format( _( "%s| Learning bonus: %.0f%%" ), info_text,
                                            learning_bonus );
+            }
+            if( !level.isTraining() ) {
+                info_text = string_format( "%s | %s", info_text,
+                                           _( "<color_yellow>Learning is disabled.</color>" ) );
+            }
+        } else {
+            if( !level.isTraining() ) {
+                info_text = string_format( "%s\n\n%s", info_text,
+                                           _( "<color_yellow>Learning is disabled.</color>" ) );
             }
         }
         draw_x_info( w_info, info_text, info_line );
@@ -1413,6 +1423,18 @@ static bool handle_player_display_action( Character &you, unsigned int &line,
 
                 invalidate_tab( curtab );
                 break;
+            case player_display_tab::skills: {
+                const Skill *selectedSkill = nullptr;
+                if( line < skillslist.size() && !skillslist[line].is_header ) {
+                    selectedSkill = skillslist[line].skill;
+                }
+                if( selectedSkill ) {
+                    you.get_skill_level_object( selectedSkill->ident() ).toggleTraining();
+                }
+                invalidate_tab( curtab );
+                ui_info.invalidate_ui();
+                break;
+            }
             case player_display_tab::proficiencies:
                 const std::vector<display_proficiency> profs = you.display_proficiencies();
                 if( !profs.empty() ) {
@@ -1695,7 +1717,7 @@ void Character::disp_info( bool customize_character )
     ctxt.register_action( "NEXT_TAB", to_translation( "Cycle to next category" ) );
     ctxt.register_action( "PREV_TAB", to_translation( "Cycle to previous category" ) );
     ctxt.register_action( "QUIT" );
-    ctxt.register_action( "CONFIRM", to_translation( "Upgrade stat" ) );
+    ctxt.register_action( "CONFIRM", to_translation( "Toggle skill training / Upgrade stat" ) );
     ctxt.register_action( "CHANGE_PROFESSION_NAME", to_translation( "Change profession name" ) );
     ctxt.register_action( "SWITCH_GENDER", to_translation( "Customize base appearance and name" ) );
     ctxt.register_action( "VIEW_PROFICIENCIES", to_translation( "View character proficiencies" ) );

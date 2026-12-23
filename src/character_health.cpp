@@ -215,6 +215,7 @@ static const trait_id trait_GLASSJAW( "GLASSJAW" );
 static const trait_id trait_HEAVYSLEEPER( "HEAVYSLEEPER" );
 static const trait_id trait_HEAVYSLEEPER2( "HEAVYSLEEPER2" );
 static const trait_id trait_HIBERNATE( "HIBERNATE" );
+static const trait_id trait_KILLER( "KILLER" );
 static const trait_id trait_MASOCHIST( "MASOCHIST" );
 static const trait_id trait_M_SKIN3( "M_SKIN3" );
 static const trait_id trait_NPC_STASIS( "NPC_STASIS" );
@@ -651,16 +652,27 @@ void Character::apply_murder_penalties( Creature *victim )
             player_character.has_flag( json_flag_SAPIOVORE ) ||
             player_character.has_flag( json_flag_NUMB ) ) {
             morale_effect = 0;
+        } // Killer has the psychopath flag, so we're at +5 total. Whee!
+        if( player_character.has_trait( trait_KILLER ) ) {
+            morale_effect += 5;
         } // only god can juge me
         if( player_character.has_flag( json_flag_SPIRITUAL ) &&
-            !player_character.has_flag( json_flag_PSYCHOPATH ) &&
+            ( !player_character.has_flag( json_flag_PSYCHOPATH ) ||
+              player_character.has_trait( trait_KILLER ) ) &&
             !player_character.has_flag( json_flag_SAPIOVORE ) &&
             !player_character.has_flag( json_flag_NUMB ) ) {
-            add_msg( _( "You feel ashamed of your actions." ) );
-            morale_effect -= 10;
+            // skulls for the skull throne
+            if( morale_effect > 0 ) {
+                add_msg( _( "You feel a sense of righteous purpose." ) );
+                morale_effect += 5;
+            } else {
+                add_msg( _( "You feel ashamed of your actions." ) );
+                morale_effect -= 10;
+            }
         }
-        cata_assert( morale_effect <= 0 );
-        if( morale_effect == 0 ) {
+        if( morale_effect > 0 ) {
+            player_character.add_morale( morale_killed_innocent, morale_effect, 0, 3_hours, 7_minutes );
+        } else if( morale_effect == 0 ) {
             // No morale effect
         } else if( morale_effect <= -50 ) {
             player_character.add_morale( morale_killed_innocent, morale_effect, 0, 2_days, 3_hours );

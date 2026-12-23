@@ -2937,7 +2937,7 @@ void options_manager::add_options_world_default()
            );
 
         add( "FOREST_SIZE", page_id, to_translation( "Size of forests" ),
-             to_translation( "A number determining how much of the land is forest.  A higher number means larger forests.  0 disables forests.  Very large forests leave less room for cities." ),
+             to_translation( "A number determining how much of the land is forest.  A higher number means larger forests.  0 disables forests.  At 16 about half of the world is forest." ),
              0, 16, 8
            );
 

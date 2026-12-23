@@ -78,14 +78,14 @@
       {
         "level": 3,
         "name": "Deep woods",
-        "description": "Forests are much larger and take up most of the open land.",
+        "description": "Forests are about 50% larger.",
         "options": [ { "option": "FOREST_SIZE", "type": "int", "val": 11 } ]
       },
       {
         "level": 4,
         "name": "Endless forest",
-        "description": "Trees as far as the eye can see, with little room left for cities.",
-        "options": [ { "option": "FOREST_SIZE", "type": "int", "val": 14 } ]
+        "description": "Trees as far as the eye can see.  Half of the world is forest, twice as much as usual.",
+        "options": [ { "option": "FOREST_SIZE", "type": "int", "val": 16 } ]
       }
     ]
   },

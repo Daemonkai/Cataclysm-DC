@@ -319,6 +319,12 @@ TEST_CASE( "point_pools_limit_new_characters", "[fork][creation]" )
         CHECK( char_creation::pool_problem( guy, pool_type::MULTI_POOL ).empty() );
     }
 
+    {
+        // the No Hope mod does this
+        override_option less( "INITIAL_TRAIT_POINTS", "-10" );
+        CHECK( get_option<int>( "INITIAL_TRAIT_POINTS" ) == -10 );
+    }
+
     override_option no_traits( "MAX_TRAIT_POINTS", "1" );
     CHECK( char_creation::trait_limit_problem( guy, trait_KILLER, pool_type::FREEFORM ).empty() );
     CHECK_FALSE( char_creation::trait_limit_problem( guy, trait_KILLER, pool_type::ONE_POOL ).empty() );

@@ -3024,17 +3024,17 @@ void options_manager::add_options_world_default()
 
         add( "INITIAL_STAT_POINTS", page_id, to_translation( "Initial stat points" ),
              to_translation( "Initial points available to spend on stats on character generation." ),
-             0, 1000, 6
+             -1000, 1000, 6
            );
 
         add( "INITIAL_TRAIT_POINTS", page_id, to_translation( "Initial trait points" ),
              to_translation( "Initial points available to spend on traits on character generation." ),
-             0, 1000, 0
+             -1000, 1000, 0
            );
 
         add( "INITIAL_SKILL_POINTS", page_id, to_translation( "Initial skill points" ),
              to_translation( "Initial points available to spend on skills on character generation." ),
-             0, 1000, 2
+             -1000, 1000, 2
            );
 
         add( "MAX_TRAIT_POINTS", page_id, to_translation( "Maximum trait points" ),

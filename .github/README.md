@@ -2,7 +2,7 @@
 
 CDC is a fork of Cataclysm: Dark Days Ahead, kept up to date with the latest experimental, minus the changes that made it worse.
 
-Currently based on upstream <!-- base -->[303cf02](https://github.com/CleverRaven/Cataclysm-DDA/commit/303cf02157d0b44b6afead7bebd1d463de554f62)<!-- /base -->.
+Currently based on upstream <!-- base -->[c1878b6](https://github.com/CleverRaven/Cataclysm-DDA/commit/c1878b6cec3bfffc754ca74dc233ce0be771d4d8)<!-- /base -->.
 
 ## What we threw out
 

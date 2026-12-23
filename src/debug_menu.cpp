@@ -4977,9 +4977,8 @@ const std::vector<debug_action_entry> &all_actions()
             debug_menu_index::QUICKLOAD, translate_marker( "Quickload" ), "quickload load", "Game", []()
             {
                 if( query_yn(
-                        _( "Quickload without saving?  This will mark save as 'dirty' and disable future saving to prevent accidental overwriting save.  Also this may cause issues such as duplicated or missing items and vehicles!" ) ) ) {
+                        _( "Quickload without saving?  This may cause issues such as duplicated or missing items and vehicles!" ) ) ) {
                     g->quickload();
-                    g->save_is_dirty = true;
                 }
             }
         },

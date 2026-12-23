@@ -2973,7 +2973,6 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
 
         case ACTION_QUICKLOAD:
             quickload();
-            g->save_is_dirty = true;
             return false;
 
         case ACTION_PL_INFO:

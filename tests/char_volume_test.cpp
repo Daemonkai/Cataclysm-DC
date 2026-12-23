@@ -3,6 +3,7 @@
 #include "cata_catch.h"
 #include "character.h"
 #include "coordinates.h"
+#include "enums.h"
 #include "item.h"
 #include "map.h"
 #include "map_helpers.h"
@@ -73,7 +74,8 @@ TEST_CASE( "character_at_volume_will_be_cramped_in_vehicle", "[volume]" )
 
 
     clear_vehicles(); // extra safety
-    here.add_vehicle( vehicle_prototype_character_volume_test_car, test_pos, 0_degrees, 0, 0 );
+    here.add_vehicle( vehicle_prototype_character_volume_test_car, test_pos, 0_degrees, 0,
+                      veh_spawn_status::UNDAMAGED );
     you.setpos( here, test_pos );
     const optional_vpart_position vp_there = here.veh_at( you.pos_bub( here ) );
     REQUIRE( vp_there );

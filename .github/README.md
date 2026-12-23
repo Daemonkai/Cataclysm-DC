@@ -73,4 +73,4 @@ Same as the original, see [COMPILING.md](../doc/c++/COMPILING.md).
 
 ## Credits
 
-The game is made by the [CDDA contributors](https://github.com/CleverRaven/Cataclysm-DDA), we just undo a few things. Their README is [here](../README.md). Same license as the original, [CC BY-SA 3.0](../LICENSE.txt).
+The game is made by the [CDDA contributors](https://github.com/CleverRaven/Cataclysm-DDA), we (and by we I mean my friends S****b and V***u who inspired me to do this and helped collect prs) just undo a few things. Their README is [here](../README.md). Same license as the original, [CC BY-SA 3.0](../LICENSE.txt).

@@ -3639,19 +3639,15 @@ static int chop_moves( Character &you, item &it )
 
 static bool mine_activity( Character &you, const tripoint_bub_ms &src_loc )
 {
-    map &here = get_map();
-    // We pre-exclude jackhammers for wall mining here, just in case the character is carrying both a jackhammer and a pickaxe.
-    // If we don't then our iteration will preferentially select the (powered) jackhammer and always fail in subsequent calls to dig_tool(). Very troublesome!
-    const bool is_wall_mining = here.has_flag_ter_or_furn( ter_furn_flag::TFLAG_WALL, src_loc );
     std::vector<item_location> mining_inv;
-    you.visit_items( [&mining_inv, &you, is_wall_mining]( const item_location & node ) {
+    you.visit_items( [&mining_inv, &you]( const item_location & node ) {
 
         if( !craft_reservation::usable_by_automation( *node ) ) {
             return VisitResponse::NEXT;
         };
 
         if( ( node->has_flag( flag_DIG_TOOL ) && !node->type->can_use( "JACKHAMMER" ) ) ||
-            ( !is_wall_mining && node->type->can_use( "JACKHAMMER" ) && node->ammo_sufficient( &you ) ) ) {
+            ( node->type->can_use( "JACKHAMMER" ) && node->ammo_sufficient( &you ) ) ) {
             mining_inv.emplace_back( node );
         };
 

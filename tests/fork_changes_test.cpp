@@ -10,6 +10,7 @@
 #include "bodypart.h"
 #include "calendar.h"
 #include "cata_catch.h"
+#include "cata_scope_helpers.h"
 #include "character.h"
 #include "character_creator_ui.h"
 #include "coordinates.h"
@@ -23,6 +24,7 @@
 #include "json_loader.h"
 #include "map.h"
 #include "map_helpers.h"
+#include "map_helpers_tests.h"
 #include "mapbuffer.h"
 #include "monster.h"
 #include "mutation.h"
@@ -258,12 +260,12 @@ TEST_CASE( "skill_rust_can_be_switched_off", "[fork][creation][skill]" )
     const auto level_after_a_year = [&guy]( const std::string & rust ) {
         override_option opt( "SKILL_RUST", rust );
         guy.set_skill_level( skill_melee, 3 );
-        const time_point before = calendar::turn;
-        for( int i = 0; i < 365; i++ ) {
-            calendar::turn += 1_days;
-            guy.do_skill_rust();
+        restore_on_out_of_scope restore_turn( calendar::turn );
+        for( int day = 100; day < 465; day++ ) {
+            // rust happens at midnight
+            calendar::turn = calendar::turn_zero + 1_days * day;
+            guy.update_body( calendar::turn, calendar::turn );
         }
-        calendar::turn = before;
         const SkillLevel &melee = guy.get_skill_level_object( skill_melee );
         return std::make_pair( melee.level(), melee.rustAccumulator() );
     };

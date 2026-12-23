@@ -273,6 +273,12 @@ static int skill_point_pool()
 {
     return get_option<int>( "INITIAL_SKILL_POINTS" );
 }
+// points for raising a skill from 0 to this level
+static int skill_cost( int skill_level )
+{
+    static const std::array < int, 1 + MAX_SKILL > costs = { 0, 1, 1, 2, 4, 6, 9, 12, 16, 20, 25 };
+    return costs.at( clamp<int>( skill_level, 0, costs.size() - 1 ) );
+}
 static int skill_points_used( const Character &u )
 {
     int scenario = get_scenario()->point_cost();
@@ -283,9 +289,7 @@ static int skill_points_used( const Character &u )
     }
     int skills = 0;
     for( const Skill &sk : Skill::skills ) {
-        static std::array < int, 1 + MAX_SKILL > costs = { 0, 1, 1, 2, 4, 6, 9, 12, 16, 20, 25 };
-        int skill_level = u.get_skill_level( sk.ident() );
-        skills += costs.at( std::min<int>( skill_level, costs.size() - 1 ) );
+        skills += skill_cost( u.get_skill_level( sk.ident() ) );
     }
     return scenario + profession_points + hobbies + skills;
 }
@@ -325,6 +329,113 @@ struct multi_pool {
 
 };
 } // namespace
+
+std::vector<pool_type> char_creation::allowed_pools()
+{
+    const std::string allowed = get_option<std::string>( "CHARACTER_POINT_POOLS" );
+    if( allowed == "story_teller" ) {
+        return { pool_type::FREEFORM };
+    } else if( allowed == "one_pool" ) {
+        return { pool_type::ONE_POOL };
+    } else if( allowed == "multi_pool" ) {
+        return { pool_type::MULTI_POOL };
+    }
+    return { pool_type::FREEFORM, pool_type::ONE_POOL, pool_type::MULTI_POOL };
+}
+
+std::string char_creation::pool_problem( const Character &u, pool_type pool )
+{
+    if( pool == pool_type::ONE_POOL && points_used_total( u ) > point_pool_total() ) {
+        return _( "Too many points allocated, change some features and try again." );
+    }
+    if( pool == pool_type::MULTI_POOL ) {
+        const multi_pool p( u );
+        if( p.skill_points_left < 0 ) {
+            return _( "Too many points allocated, change some features and try again." );
+        }
+        if( p.trait_points_left < 0 ) {
+            return _( "Too many trait points allocated, change some traits or lower some stats and try again." );
+        }
+        if( p.stat_points_left < 0 ) {
+            return _( "Too many stat points allocated, lower some stats and try again." );
+        }
+    }
+    return std::string();
+}
+
+std::string char_creation::trait_limit_problem( const Character &u, const trait_id &added,
+        pool_type pool )
+{
+    if( pool == pool_type::FREEFORM ) {
+        return std::string();
+    }
+    const int max_trait_points = get_option<int>( "MAX_TRAIT_POINTS" );
+    int good = std::max( added->points, 0 );
+    int bad = std::max( -added->points, 0 );
+    for( const trait_id &tr : u.get_mutations() ) {
+        good += std::max( tr->points, 0 );
+        bad += std::max( -tr->points, 0 );
+    }
+    if( added->points > 0 && good > max_trait_points ) {
+        return string_format( n_gettext( "Sorry, but you can only take %d point of advantages.",
+                                         "Sorry, but you can only take %d points of advantages.", max_trait_points ),
+                              max_trait_points );
+    }
+    if( added->points < 0 && bad > max_trait_points ) {
+        return string_format( n_gettext( "Sorry, but you can only take %d point of disadvantages.",
+                                         "Sorry, but you can only take %d points of disadvantages.", max_trait_points ),
+                              max_trait_points );
+    }
+    return std::string();
+}
+
+static std::string pool_name( pool_type pool )
+{
+    switch( pool ) {
+        case pool_type::ONE_POOL:
+            return _( "Single pool" );
+        case pool_type::MULTI_POOL:
+            return _( "Multiple pools" );
+        default:
+            return _( "Survivor" );
+    }
+}
+
+static std::string pools_to_string( const Character &u, pool_type pool )
+{
+    switch( pool ) {
+        case pool_type::ONE_POOL: {
+            const int left = point_pool_total() - points_used_total( u );
+            return string_format( _( "Points left: %s" ),
+                                  colorize( std::to_string( left ), left < 0 ? c_red : c_light_green ) );
+        }
+        case pool_type::MULTI_POOL: {
+            const multi_pool p( u );
+            const auto color = []( int left ) {
+                return left < 0 ? c_red : c_light_green;
+            };
+            return string_format( _( "Points left: stats %s, traits %s, skills %s, total %s" ),
+                                  colorize( std::to_string( p.pure_stat_points ), color( p.stat_points_left ) ),
+                                  colorize( std::to_string( p.pure_trait_points ), color( p.trait_points_left ) ),
+                                  colorize( std::to_string( p.pure_skill_points ), color( p.skill_points_left ) ),
+                                  colorize( std::to_string( p.skill_points_left ), color( p.skill_points_left ) ) );
+        }
+        default:
+            return _( "No point limits are enforced." );
+    }
+}
+
+static void draw_point_cost( int points )
+{
+    if( cc_uistate.pool == pool_type::FREEFORM ) {
+        return;
+    }
+    const std::string text = points < 0 ?
+                             string_format( n_gettext( "Earns %d point", "Earns %d points", -points ), -points ) :
+                             string_format( n_gettext( "Costs %d point", "Costs %d points", points ), points );
+    draw_colored_text_wrap( text, points < 0 ? c_light_green : c_yellow );
+    draw_spacer();
+}
 
 // Toggle this trait and all prereqs, removing upgrades on removal
 void Character::toggle_trait_deps( const trait_id &tr, const std::string &variant )
@@ -819,9 +930,15 @@ bool avatar::create( character_type type, const std::string &tempname )
         } else {
             cc_uistate.set_initial_tab( CHARCREATOR_SCENARIO );
         }
+        const std::vector<pool_type> pools = char_creation::allowed_pools();
+        if( std::find( pools.begin(), pools.end(), pool ) == pools.end() ) {
+            pool = pools.front();
+        }
         character_creator_ui ccui;
         cc_uistate.generation_type = type;
+        cc_uistate.pool = pool;
         ccui.display();
+        pool = cc_uistate.pool;
         if( cc_uistate.quit_to_main_menu ) {
             return false;
         }
@@ -1469,6 +1586,7 @@ void draw_profession_header( const avatar &u )
     draw_colored_text_wrap( get_origin( selected_profession.src ), COL_NOTE_MINOR );
 
     draw_spacer();
+    draw_point_cost( selected_profession.point_cost() );
     draw_colored_text_wrap( _( "Profession story:" ), COL_HEADER );
     if( !selected_profession.can_pick().success() ) {
         draw_colored_text_wrap( selected_profession.can_pick().str(), c_red );
@@ -1731,6 +1849,7 @@ void draw_profession_inventory( const avatar &u )
 void draw_hobby_header( const avatar &u )
 {
     const profession &selected_hobby = *cc_uistate.get_selected_hobby();
+    draw_point_cost( selected_hobby.point_cost() );
     draw_colored_text_wrap( _( "Background story:" ), COL_HEADER );
     draw_colored_text_wrap( selected_hobby.description( u.male ), COL_NOTE_MINOR );
 }
@@ -1852,6 +1971,7 @@ void draw_scenario_details( const avatar &u )
 
     draw_colored_text_wrap( get_origin( current_scenario->src ), COL_NOTE_MINOR );
     draw_spacer();
+    draw_point_cost( current_scenario->point_cost() );
 
     char_creation::draw_time_cataclysm_start();
     char_creation::draw_time_game_start();
@@ -2446,7 +2566,9 @@ void character_creator_ui::setup_input_context( input_context &cc_ictxt, bool qu
     cc_ictxt.register_action( "CHANGE_BLOOD_TYPE" );
     cc_ictxt.register_action( "CHANGE_START_OF_CATACLYSM" );
     cc_ictxt.register_action( "CHANGE_START_OF_GAME" );
+    cc_ictxt.register_action( "RANDOMIZE_CALENDAR" );
     cc_ictxt.register_action( "RESET_CALENDAR" );
+    cc_ictxt.register_action( "CHANGE_POINT_POOL" );
     cc_ictxt.register_action( "SCROLL_INFOBOX_UP" );
     cc_ictxt.register_action( "SCROLL_INFOBOX_DOWN" );
     cc_ictxt.register_action( "TOGGLE_TOP_BAR" );
@@ -2883,7 +3005,16 @@ void character_creator_ui_impl::draw_top_bar( const avatar &u ) const
     }
     draw_colored_text_wrap( cc_uistate.rating_string, c_white );
 
+    if( char_creation::allowed_pools().size() > 1 ) {
+        char_creation::draw_action_button( _( "Point pool:" ), "CHANGE_POINT_POOL" );
+        ImGui::SameLine();
+    }
+    draw_colored_text_wrap( string_format( "%s  %s", pool_name( cc_uistate.pool ),
+                                           pools_to_string( u, cc_uistate.pool ) ), c_white );
+
     char_creation::draw_action_button( _( "Save Template" ), "SAVE_TEMPLATE" );
+    ImGui::SameLine();
+    char_creation::draw_action_button( _( "Random Date" ), "RANDOMIZE_CALENDAR" );
     ImGui::SameLine();
     char_creation::draw_action_button( _( "Reset Calendar" ), "RESET_CALENDAR" );
     ImGui::SameLine();
@@ -3037,6 +3168,13 @@ void character_creator_ui_impl::draw_stats()
     if( ImGui::BeginTable( "STATS_MAIN", 2, CHARACTER_CREATOR_TABLE_FLAGS ) ) {
         setup_list_detail_ui( char_creation::get_character_stat_header( cc_uistate.selected_stat_index ) );
         ImGui::NewLine();
+        const int selected_stat = cc_uistate.stats[cc_uistate.selected_stat_index];
+        if( selected_stat < CHARACTER_STAT_MAX ) {
+            if( cc_uistate.pool != pool_type::FREEFORM ) {
+                draw_colored_text_wrap( _( "One more point in this stat:" ), COL_HEADER );
+            }
+            draw_point_cost( selected_stat < HIGH_STAT ? 1 : 2 );
+        }
         char_creation::draw_stat_details( get_avatar() );
         ImGui::EndTable();
     }
@@ -3055,6 +3193,7 @@ void character_creator_ui_impl::draw_traits()
             }
             setup_list_detail_ui( trait_name );
             draw_spacer();
+            draw_point_cost( selected_trait->points );
             draw_colored_text_wrap( selected_trait->desc(), c_white );
         } else {
             setup_list_detail_ui();
@@ -3072,6 +3211,13 @@ void character_creator_ui_impl::draw_skills()
             const avatar &u = get_avatar();
             setup_list_detail_ui( remove_color_tags( get_skill_entry_text( selected_skill, u ) ) );
             draw_spacer();
+            const int level = u.get_skill_level( selected_skill );
+            if( level < MAX_SKILL ) {
+                if( cc_uistate.pool != pool_type::FREEFORM ) {
+                    draw_colored_text_wrap( _( "The next level of this skill:" ), COL_HEADER );
+                }
+                draw_point_cost( skill_cost( level + 1 ) - skill_cost( level ) );
+            }
             draw_colored_text_wrap( selected_skill->description(), c_white );
             draw_spacer();
 
@@ -3457,10 +3603,17 @@ bool character_creator_ui::handle_action( const std::string &action )
             upon_switching_tab();
         }
     } else if( action == "NEXT_TAB" ) {
-        if( cc_uistate.selected_tab == CHARCREATOR_SUMMARY ) {
+        const std::string pool_problem = cc_uistate.selected_tab == CHARCREATOR_SUMMARY ?
+                                         char_creation::pool_problem( you, cc_uistate.pool ) : std::string();
+        if( !pool_problem.empty() ) {
+            popup( pool_problem );
+        } else if( cc_uistate.selected_tab == CHARCREATOR_SUMMARY ) {
             bool is_overpowered = false;
 
             std::string query = _( "Are you finished creating your character?" );
+            if( cc_uistate.pool != pool_type::FREEFORM && has_unspent_points( you ) ) {
+                query += "\n" + colorize( _( "Remaining points will be discarded." ), c_yellow );
+            }
             std::map<rating_category, OP_level> ratings_map = player_difficulty::getInstance().get_ratings();
             for( std::pair<const rating_category, OP_level> pair : ratings_map ) {
                 query += "\n";
@@ -3496,7 +3649,7 @@ bool character_creator_ui::handle_action( const std::string &action )
         cc_uistate.top_bar_is_open = !cc_uistate.top_bar_is_open;
     } else if( action == "SAVE_TEMPLATE" ) {
         if( const auto name = query_for_template_name() ) {
-            you.save_template( *name, pool_type::FREEFORM );
+            you.save_template( *name, cc_uistate.pool );
         }
     } else if( action == "RANDOMIZE_CHAR_NAME" ) {
         // Don't allow random names when sharing maps.
@@ -3546,8 +3699,15 @@ bool character_creator_ui::handle_action( const std::string &action )
         const scenario *scen = get_scenario();
         scen->change_start_of_game( calendar_ui::select_time_point( scen->start_of_game(),
                                     _( "Select game start date" ), calendar_ui::granularity::hour ) );
+    } else if( action == "RANDOMIZE_CALENDAR" ) {
+        get_scenario()->randomize_calendar();
     } else if( action == "RESET_CALENDAR" ) {
         get_scenario()->reset_calendar();
+    } else if( action == "CHANGE_POINT_POOL" ) {
+        const std::vector<pool_type> pools = char_creation::allowed_pools();
+        const auto current = std::find( pools.begin(), pools.end(), cc_uistate.pool );
+        const bool at_end = current == pools.end() || current + 1 == pools.end();
+        cc_uistate.pool = at_end ? pools.front() : *( current + 1 );
     } else if( action == "CHOOSE_CITY" ) {
         std::vector<city> cities( city::get_all() );
         const auto cities_cmp_population = []( const city & a, const city & b ) {
@@ -3835,6 +3995,9 @@ void character_creator_callback::confirm( uilist *menu )
                 }
                 popup( _( "The following bionics prevent you from taking this trait: %s." ),
                        enumerate_as_string( conflict_names ) );
+            } else if( const std::string problem = char_creation::trait_limit_problem( u, cur_trait,
+                                                   cc_uistate.pool ); !problem.empty() ) {
+                popup( problem );
             } else {
                 if( !cur_trait->variants.empty() ) {
                     const mutation_variant *rval = char_creation::variant_trait_selection_menu( cur_trait );

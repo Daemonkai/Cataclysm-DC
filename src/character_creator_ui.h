@@ -3,6 +3,7 @@
 #include "avatar.h"
 #include "cata_imgui.h"
 #include "input_context.h"
+#include "player_difficulty.h"
 #include "tabbed_listinfo_ui.h"
 #include "uilist.h"
 #include "scenario.h"
@@ -72,6 +73,7 @@ struct character_creator_uistate {
     std::vector<bool> sorted_hobbies_taken;
 
     character_type generation_type = character_type::CUSTOM;
+    pool_type pool = pool_type::FREEFORM;
 
     int selected_profession_index = 0;
     int selected_scenario_index = 0;
@@ -121,6 +123,15 @@ struct character_creator_uistate {
     bool hobby_conflict_check( const avatar &u );
     void reset();
 };
+
+namespace char_creation
+{
+// the point pools that the world options allow, the first one is the default
+std::vector<pool_type> allowed_pools();
+// why this character breaks the point limits, empty if everything is fine
+std::string pool_problem( const Character &u, pool_type pool );
+std::string trait_limit_problem( const Character &u, const trait_id &added, pool_type pool );
+} // namespace char_creation
 
 // implemented as two separate windows:
 // 1. a `uilist` that handles all list selections and inputs, displayed on left

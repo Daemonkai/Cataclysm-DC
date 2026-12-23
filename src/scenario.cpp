@@ -615,6 +615,17 @@ void scenario::reset_calendar() const
     hack->normalize_calendar();
 }
 
+void scenario::randomize_calendar() const
+{
+    scenario *hack = const_cast<scenario *>( this );
+    const time_duration moved = 1_days * rng( 0, to_days<int>( calendar::year_length() ) - 1 );
+    const time_duration survived = _start_of_game - _start_of_cataclysm;
+    const time_duration time_of_day = time_past_midnight( _start_of_cataclysm );
+    hack->_start_of_cataclysm = calendar::turn_zero + moved + time_of_day;
+    hack->_start_of_game = _start_of_cataclysm + survived;
+    hack->normalize_calendar();
+}
+
 void scenario::change_start_of_cataclysm( const time_point &t ) const
 {
     scenario *hack = const_cast<scenario *>( this );

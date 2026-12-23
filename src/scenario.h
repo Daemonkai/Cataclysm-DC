@@ -119,6 +119,8 @@ class scenario
 
         void normalize_calendar() const;
         void reset_calendar() const;
+        // random day of the year, the time between the cataclysm and the start of the game stays the same
+        void randomize_calendar() const;
 
         time_point start_of_cataclysm() const;
         time_point start_of_game() const;

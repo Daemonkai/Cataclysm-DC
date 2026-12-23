@@ -2097,6 +2097,18 @@
   },
   {
     "type": "keybinding",
+    "id": "RANDOMIZE_CALENDAR",
+    "name": "Randomize start date",
+    "bindings": [ { "input_method": "keyboard_char", "key": "=" }, { "input_method": "keyboard_code", "key": "=" } ]
+  },
+  {
+    "type": "keybinding",
+    "id": "CHANGE_POINT_POOL",
+    "name": "Change character point pool",
+    "bindings": [ { "input_method": "keyboard_char", "key": "p" }, { "input_method": "keyboard_code", "key": "p" } ]
+  },
+  {
+    "type": "keybinding",
     "id": "RESET_CALENDAR",
     "name": "Reset scenario calendar",
     "bindings": [ { "input_method": "keyboard_char", "key": "~" }, { "input_method": "keyboard_code", "key": "`", "mod": [ "shift" ] } ]

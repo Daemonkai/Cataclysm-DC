@@ -14,10 +14,12 @@ class avatar;
 // The point after which stats cost double
 constexpr int HIGH_STAT = 12;
 
-//Leftover from removing the legacy point pool character creation. TRANSFER is required to be 3 so transfer character templates dont break
+// Saved in character templates, don't change the order
 enum class pool_type {
     FREEFORM = 0,
-    TRANSFER = 3,
+    ONE_POOL,
+    MULTI_POOL,
+    TRANSFER,
 };
 
 enum class rating_category {

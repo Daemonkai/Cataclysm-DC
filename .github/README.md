@@ -13,6 +13,7 @@ Windows builds are on the [releases page](https://github.com/Daemonkai/Cataclysm
 <!-- log -->
 | Date | PR | What's back |
 |---|---|---|
+| 2026-12-24 | [#88235](https://github.com/CleverRaven/Cataclysm-DDA/pull/88235) Migrate dialogue window to imgui | No more placeholder drawing when whoever you're talking to has no portrait. The new window stays. |
 | 2026-12-23 | [#88949](https://github.com/CleverRaven/Cataclysm-DDA/pull/88949) You kill it; they own it | Loot from things you kill in someone else's territory isn't stolen. |
 | 2026-12-23 | [#87329](https://github.com/CleverRaven/Cataclysm-DDA/pull/87329) Blacklist a whole bunch of recipes in Aftershock | Craft bows, crossbows, clubs, anvils and stone tools in Aftershock. |
 | 2026-12-23 | [#86580](https://github.com/CleverRaven/Cataclysm-DDA/pull/86580) The golden rule for psychopaths | Psychopaths can carry on as one of their followers after dying. |

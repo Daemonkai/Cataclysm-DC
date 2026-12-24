@@ -161,42 +161,27 @@ static void set_cursor_for_center_draw( float width_of_thing_to_draw )
 
 static void print_ASCII_portrait( const ascii_art_id &art_id )
 {
+    if( !art_id.is_valid() ) {
+        return;
+    }
+
     // First line of the ASCII. Should be basically the same width as the next lines.
     set_cursor_for_center_draw( ImGui::CalcTextSize( "|--------------------------|" ).x );
     // This aligns our multi-line text!
     ImGui::BeginGroup();
 
     std::string art;
-    if( art_id.is_valid() ) {
-        const std::vector<std::string> &picture = art_id.obj().picture;
-        for( size_t i = 0; i < picture.size(); i++ ) {
-            if( utf8_width( remove_color_tags( picture[i] ) ) > ascii_portrait_max_width ) {
-                art += trim_by_length( picture[i],
-                                       ascii_portrait_max_width ); // 28 columns max width when implemented
-            } else {
-                art += picture[i];
-            }
-            if( i + 1 < picture.size() ) {
-                art += '\n';
-            }
+    const std::vector<std::string> &picture = art_id.obj().picture;
+    for( size_t i = 0; i < picture.size(); i++ ) {
+        if( utf8_width( remove_color_tags( picture[i] ) ) > ascii_portrait_max_width ) {
+            art += trim_by_length( picture[i],
+                                   ascii_portrait_max_width ); // 28 columns max width when implemented
+        } else {
+            art += picture[i];
         }
-    } else {
-        // This is a masterpiece, especially with the double backslashes to escape it. Anybody who disagrees is automatically sentenced to 10 months of converting windows to Dear ImGui.
-        // -Renech "The Greatest" CDDA
-        art = string_format(
-                  "|--------------------------|\n"
-                  "|           _____   -Renech|\n"
-                  "|          /     \\         |\n"
-                  "|         | 0  0 |         |\n"
-                  "|          \\ -  /          |\n"
-                  "|          |\\__/|          |\n"
-                  "|      ___/------\\___      |\n"
-                  "|     / _/        \\_ \\     |\n"
-                  "|    / / |        | \\ \\    |\n"
-                  "|   / /  |        |  \\ \\   |\n"
-                  "|                          |\n"
-                  "|--------------------------|"
-              );
+        if( i + 1 < picture.size() ) {
+            art += '\n';
+        }
     }
 
     cataimgui::draw_colored_text( art );

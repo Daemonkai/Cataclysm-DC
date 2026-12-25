@@ -1539,7 +1539,7 @@ void vehicle::use_dishwasher( map &here, int p )
 {
     vehicle_part &vp = parts[p];
     avatar &player_character = get_avatar();
-    bool detergent_is_enough = player_character.crafting_inventory().has_amount( itype_detergent, 5 );
+    bool detergent_is_enough = player_character.crafting_inventory().has_charges( itype_detergent, 5 );
     vehicle_stack items = get_items( vp );
     bool filthy_items = std::all_of( items.begin(), items.end(), []( const item & i ) {
         return i.has_flag( json_flag_FILTHY );

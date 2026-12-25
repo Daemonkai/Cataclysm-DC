@@ -1,6 +1,7 @@
 [
   {
     "id": "exo_connector",
+    "stackable": true,
     "type": "ITEM",
     "category": "exosuit",
     "name": { "str": "exosuit interface fitting" },

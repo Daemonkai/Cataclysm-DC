@@ -163,6 +163,7 @@
   },
   {
     "id": "magnet",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "magnet" },

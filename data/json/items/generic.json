@@ -3047,6 +3047,7 @@
   },
   {
     "id": "shrapnel",
+    "stackable": true,
     "type": "ITEM",
     "name": { "str_sp": "shrapnel" },
     "description": "A twisted shard of jagged metal.",

@@ -54,6 +54,7 @@
   },
   {
     "id": "nuts_bolts",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "nut and bolt", "str_pl": "nuts and bolts" },
@@ -71,6 +72,7 @@
   },
   {
     "id": "rivets",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "rivet" },

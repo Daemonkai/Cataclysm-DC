@@ -49,6 +49,7 @@
   },
   {
     "id": "10l_plastic",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L plastic block" },
@@ -63,6 +64,7 @@
   },
   {
     "id": "5l_plastic",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L plastic block" },

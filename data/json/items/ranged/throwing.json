@@ -1,6 +1,7 @@
 [
   {
     "id": "bolas",
+    "stackable": true,
     "type": "ITEM",
     "category": "weapons",
     "name": { "str": "bolas", "str_pl": "bolases" },
@@ -46,6 +47,7 @@
   },
   {
     "id": "net",
+    "stackable": true,
     "type": "ITEM",
     "category": "weapons",
     "name": { "str": "net" },
@@ -138,6 +140,7 @@
   },
   {
     "id": "throwing_stick",
+    "stackable": true,
     "type": "ITEM",
     "category": "weapons",
     "name": { "str": "throwing stick" },

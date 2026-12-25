@@ -39,6 +39,7 @@
   {
     "type": "ITEM",
     "id": "chem_sulphur",
+    "stackable": true,
     "category": "chems",
     "price": "1 cent",
     "price_postapoc": "1 cent",
@@ -55,6 +56,7 @@
   {
     "type": "ITEM",
     "id": "chunk_sulfur",
+    "stackable": true,
     "category": "chems",
     "price": "50 cent",
     "price_postapoc": "1 USD",
@@ -71,6 +73,7 @@
   {
     "type": "ITEM",
     "id": "graphite",
+    "stackable": true,
     "category": "chems",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -88,6 +91,7 @@
   {
     "type": "ITEM",
     "id": "chunk_graphite",
+    "stackable": true,
     "category": "chems",
     "price": "50 cent",
     "price_postapoc": "1 USD",
@@ -106,6 +110,7 @@
   {
     "type": "ITEM",
     "id": "chunk_caco3",
+    "stackable": true,
     "category": "chems",
     "price": "50 cent",
     "price_postapoc": "1 USD",
@@ -124,6 +129,7 @@
   {
     "type": "ITEM",
     "id": "chem_borax",
+    "stackable": true,
     "category": "chems",
     "price": "1 cent",
     "price_postapoc": "0 cent",
@@ -141,6 +147,7 @@
   {
     "type": "ITEM",
     "id": "chunk_borax",
+    "stackable": true,
     "category": "chems",
     "price": "170 cent",
     "price_postapoc": "170 cent",
@@ -158,6 +165,7 @@
   {
     "type": "ITEM",
     "id": "flux_ash",
+    "stackable": true,
     "category": "spare_parts",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -172,6 +180,7 @@
   {
     "type": "ITEM",
     "id": "chunk_feldspar",
+    "stackable": true,
     "category": "chems",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -189,6 +198,7 @@
   {
     "type": "ITEM",
     "id": "material_cement",
+    "stackable": true,
     "category": "spare_parts",
     "price": "2 USD",
     "price_postapoc": "1 cent",
@@ -203,6 +213,7 @@
   {
     "type": "ITEM",
     "id": "material_gravel",
+    "stackable": true,
     "category": "spare_parts",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -219,6 +230,7 @@
   {
     "type": "ITEM",
     "id": "shredded_rubber",
+    "stackable": true,
     "category": "spare_parts",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -233,6 +245,7 @@
   {
     "type": "ITEM",
     "id": "material_limestone",
+    "stackable": true,
     "category": "chems",
     "price": "1 cent",
     "price_postapoc": "0 cent",
@@ -248,6 +261,7 @@
   {
     "type": "ITEM",
     "id": "material_quicklime",
+    "stackable": true,
     "category": "chems",
     "price_postapoc": "0 cent",
     "name": { "str_sp": "quicklime powder" },
@@ -262,6 +276,7 @@
   {
     "type": "ITEM",
     "id": "chem_slaked_lime",
+    "stackable": true,
     "category": "chems",
     "price": "2 cent",
     "price_postapoc": "0 cent",
@@ -276,6 +291,7 @@
   {
     "type": "ITEM",
     "id": "material_sand",
+    "stackable": true,
     "category": "spare_parts",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -291,6 +307,7 @@
   {
     "type": "ITEM",
     "id": "material_soil",
+    "stackable": true,
     "category": "spare_parts",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -612,6 +629,7 @@
   {
     "type": "ITEM",
     "id": "chem_aluminium_powder",
+    "stackable": true,
     "category": "chems",
     "price": "5 cent",
     "price_postapoc": "5 cent",
@@ -627,6 +645,7 @@
   {
     "type": "ITEM",
     "id": "chem_nickel_powder",
+    "stackable": true,
     "category": "chems",
     "price": "12 cent",
     "price_postapoc": "2 cent",
@@ -642,6 +661,7 @@
   {
     "type": "ITEM",
     "id": "chem_zinc_powder",
+    "stackable": true,
     "category": "chems",
     "price": "6 cent",
     "price_postapoc": "2 cent",
@@ -657,6 +677,7 @@
   {
     "type": "ITEM",
     "id": "chem_zinc_oxide",
+    "stackable": true,
     "category": "chems",
     "price": "2 cent",
     "price_postapoc": "2 cent",
@@ -672,6 +693,7 @@
   {
     "type": "ITEM",
     "id": "chem_manganese_dioxide",
+    "stackable": true,
     "category": "chems",
     "price": "6 cent",
     "price_postapoc": "1 cent",
@@ -687,6 +709,7 @@
   {
     "type": "ITEM",
     "id": "cathod_mix",
+    "stackable": true,
     "category": "chems",
     "price_postapoc": "1 cent",
     "name": { "str_sp": "acidic electrolyte paste" },
@@ -700,6 +723,7 @@
   {
     "type": "ITEM",
     "id": "chem_ferric_chloride",
+    "stackable": true,
     "category": "chems",
     "price": "12 cent",
     "price_postapoc": "2 cent",
@@ -715,6 +739,7 @@
   {
     "type": "ITEM",
     "id": "chem_antimony_trichloride",
+    "stackable": true,
     "category": "chems",
     "price": "12 cent",
     "price_postapoc": "2 cent",
@@ -730,6 +755,7 @@
   {
     "type": "ITEM",
     "id": "chem_potassium_chloride",
+    "stackable": true,
     "category": "chems",
     "price": "6 cent",
     "price_postapoc": "1 cent",
@@ -745,6 +771,7 @@
   {
     "type": "ITEM",
     "id": "chem_potassium_hydroxide",
+    "stackable": true,
     "category": "chems",
     "price": "6 cent",
     "price_postapoc": "1 cent",
@@ -847,6 +874,7 @@
   {
     "type": "ITEM",
     "id": "chem_chromium_oxide",
+    "stackable": true,
     "category": "chems",
     "price": "5 USD",
     "price_postapoc": "1 cent",
@@ -862,6 +890,7 @@
   {
     "type": "ITEM",
     "id": "cac2powder",
+    "stackable": true,
     "category": "chems",
     "price": "2 cent",
     "price_postapoc": "5 cent",
@@ -881,6 +910,7 @@
   {
     "type": "ITEM",
     "id": "chem_carbide",
+    "stackable": true,
     "category": "chems",
     "price": "1 cent",
     "price_postapoc": "1 cent",
@@ -896,6 +926,7 @@
   {
     "type": "ITEM",
     "id": "chem_caco3",
+    "stackable": true,
     "category": "chems",
     "price": "1 cent",
     "price_postapoc": "1 cent",
@@ -981,6 +1012,7 @@
   {
     "type": "ITEM",
     "id": "chem_ammonium_nitrate",
+    "stackable": true,
     "looks_like": "fertilizer_commercial",
     "category": "chems",
     "price": "1 cent",
@@ -1007,6 +1039,7 @@
   {
     "type": "ITEM",
     "id": "chem_saltpetre",
+    "stackable": true,
     "category": "chems",
     "price": "4 cent",
     "price_postapoc": "10 cent",
@@ -1022,6 +1055,7 @@
   {
     "type": "ITEM",
     "id": "material_niter",
+    "stackable": true,
     "category": "spare_parts",
     "price": "75 cent",
     "price_postapoc": "1 USD",
@@ -1037,6 +1071,7 @@
   {
     "type": "ITEM",
     "id": "chem_aluminium_sulphate",
+    "stackable": true,
     "category": "chems",
     "price": "6 cent",
     "price_postapoc": "2 cent",
@@ -1088,6 +1123,7 @@
   {
     "type": "ITEM",
     "id": "chem_thermite",
+    "stackable": true,
     "category": "chems",
     "price": "50 cent",
     "price_postapoc": "10 cent",
@@ -1104,6 +1140,7 @@
   {
     "type": "ITEM",
     "id": "chem_anfo",
+    "stackable": true,
     "category": "chems",
     "price": "10 cent",
     "price_postapoc": "2 cent",
@@ -1138,6 +1175,7 @@
   {
     "type": "ITEM",
     "id": "chem_rdx",
+    "stackable": true,
     "category": "chems",
     "price": "15 cent",
     "price_postapoc": "5 cent",
@@ -1153,6 +1191,7 @@
   {
     "type": "ITEM",
     "id": "chem_compositionb",
+    "stackable": true,
     "category": "chems",
     "price": "15 cent",
     "price_postapoc": "4 cent",
@@ -1168,6 +1207,7 @@
   {
     "type": "ITEM",
     "id": "chem_hmtd",
+    "stackable": true,
     "category": "chems",
     "price": "25 cent",
     "price_postapoc": "5 cent",
@@ -1184,6 +1224,7 @@
   {
     "type": "ITEM",
     "id": "chem_apex",
+    "stackable": true,
     "category": "chems",
     "price": "25 cent",
     "price_postapoc": "5 cent",
@@ -1200,6 +1241,7 @@
   {
     "type": "ITEM",
     "id": "chem_rocket_fuel",
+    "stackable": true,
     "category": "chems",
     "price": "5 USD",
     "price_postapoc": "5 USD",
@@ -1410,6 +1452,7 @@
   {
     "type": "ITEM",
     "id": "detergent",
+    "stackable": true,
     "category": "chems",
     "price": "50 cent",
     "price_postapoc": "10 cent",
@@ -1426,6 +1469,7 @@
   {
     "type": "ITEM",
     "id": "soap_flakes",
+    "stackable": true,
     "category": "chems",
     "price": "10 cent",
     "price_postapoc": "0 cent",
@@ -1479,6 +1523,7 @@
   {
     "type": "ITEM",
     "id": "nanomaterial",
+    "stackable": true,
     "category": "tool_magazine",
     "price": "50 USD",
     "price_postapoc": "10 cent",
@@ -1494,6 +1539,7 @@
   {
     "type": "ITEM",
     "id": "ash",
+    "stackable": true,
     "category": "chems",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -1509,6 +1555,7 @@
   {
     "type": "ITEM",
     "id": "corpse_ash",
+    "stackable": true,
     "category": "chems",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -1754,6 +1801,7 @@
   },
   {
     "id": "wooden_bead",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "wooden bead" },
@@ -1769,6 +1817,7 @@
   },
   {
     "id": "rosin",
+    "stackable": true,
     "type": "ITEM",
     "category": "chems",
     "name": { "str_sp": "rosin" },
@@ -1969,6 +2018,7 @@
   },
   {
     "id": "red_phosphorous",
+    "stackable": true,
     "type": "ITEM",
     "category": "chems",
     "name": { "str_sp": "red phosphorous powder" },
@@ -1983,6 +2033,7 @@
   },
   {
     "id": "red_phosphorous_small",
+    "stackable": true,
     "type": "ITEM",
     "category": "chems",
     "name": { "str_sp": "scrapings of red phosphorous powder" },
@@ -1997,6 +2048,7 @@
   },
   {
     "id": "white_phosphorous",
+    "stackable": true,
     "type": "ITEM",
     "category": "chems",
     "name": { "str_sp": "white phosphorous powder" },
@@ -2038,6 +2090,7 @@
   },
   {
     "id": "iodine_crystal",
+    "stackable": true,
     "type": "ITEM",
     "category": "chems",
     "name": { "str_sp": "iodine crystals" },

@@ -30,6 +30,7 @@
   },
   {
     "id": "scrap_moon_tears",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "scrap moon tears", "str_pl": "scraps of moon tears" },
@@ -89,6 +90,7 @@
   },
   {
     "id": "chunk_shadowstuff",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "chunk shadowstuff", "str_pl": "scraps of shadowstuff" },
@@ -122,6 +124,7 @@
   },
   {
     "id": "dreamdross_lump",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "lump of dreamdross", "str_pl": "lumps of dreamdross" },

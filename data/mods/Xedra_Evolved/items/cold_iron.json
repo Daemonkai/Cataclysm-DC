@@ -1,6 +1,7 @@
 [
   {
     "id": "cold_iron_ingot",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "cold iron ingot" },

@@ -1455,6 +1455,7 @@
   },
   {
     "id": "incense",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "incense" },

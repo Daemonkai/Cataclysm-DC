@@ -352,6 +352,7 @@
   },
   {
     "id": "warp_grassbag",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "warped grass seeds" },
@@ -366,6 +367,7 @@
   },
   {
     "id": "warp_wood_floor_tokens",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "wood-floor tokens" },
@@ -380,6 +382,7 @@
   },
   {
     "id": "warp_flagstone_floor_tokens",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "flagstone tokens" },
@@ -394,6 +397,7 @@
   },
   {
     "id": "warp_sand_floor_tokens",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "sand tokens" },
@@ -408,6 +412,7 @@
   },
   {
     "id": "warp_flesh_floor_tokens",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "flesh tokens" },
@@ -422,6 +427,7 @@
   },
   {
     "id": "warp_vortex_token",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str": "vortex token" },
@@ -436,6 +442,7 @@
   },
   {
     "id": "item_merchant_attractor",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "lucre lure" },
@@ -455,6 +462,7 @@
   },
   {
     "id": "warp_skyward_beacon",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "skyward beacon" },
@@ -491,6 +499,7 @@
   },
   {
     "id": "warp_waterwalking_stone",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "flotation stone" },
@@ -511,6 +520,7 @@
   },
   {
     "id": "warptoken",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "warp shards" },
@@ -658,6 +668,7 @@
   },
   {
     "id": "planter_token",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "planter case token" },
@@ -673,6 +684,7 @@
   },
   {
     "id": "birdbath_token",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "birdbath token" },
@@ -688,6 +700,7 @@
   },
   {
     "id": "display_case_token",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "display case token" },
@@ -703,6 +716,7 @@
   },
   {
     "id": "statue_token",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "statue token" },
@@ -718,6 +732,7 @@
   },
   {
     "id": "glass_door_token",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "glass door token" },

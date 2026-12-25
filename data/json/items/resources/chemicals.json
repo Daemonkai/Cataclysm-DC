@@ -1,6 +1,7 @@
 [
   {
     "id": "chem_potassium_alum",
+    "stackable": true,
     "type": "ITEM",
     "category": "chems",
     "name": { "str_sp": "potassium alum" },
@@ -16,6 +17,7 @@
   },
   {
     "id": "dye_powder",
+    "stackable": true,
     "type": "ITEM",
     "category": "chems",
     "name": { "str_sp": "cloth dye powder" },
@@ -32,6 +34,7 @@
   {
     "type": "ITEM",
     "id": "chem_calcium_chloride",
+    "stackable": true,
     "category": "chems",
     "price": "12 cents",
     "price_postapoc": "1 cent",
@@ -47,6 +50,7 @@
   {
     "type": "ITEM",
     "id": "chem_washing_soda",
+    "stackable": true,
     "category": "chems",
     "price": "12 cents",
     "price_postapoc": "1 cent",
@@ -64,6 +68,7 @@
   {
     "type": "ITEM",
     "id": "chem_baking_soda",
+    "stackable": true,
     "category": "chems",
     "price": "12 cents",
     "price_postapoc": "2 cent",
@@ -101,6 +106,7 @@
   {
     "type": "ITEM",
     "id": "chem_mercury_fulminate",
+    "stackable": true,
     "category": "chems",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -156,6 +162,7 @@
   {
     "type": "ITEM",
     "id": "chem_lead_azide",
+    "stackable": true,
     "category": "chems",
     "price": "0 cent",
     "price_postapoc": "0 cent",

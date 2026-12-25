@@ -1,6 +1,7 @@
 [
   {
     "id": "warp_druid_wood_floor_tokens",
+    "stackable": true,
     "type": "ITEM",
     "category": "other",
     "name": { "str_sp": "sapwood-floor tokens" },

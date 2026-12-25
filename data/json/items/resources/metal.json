@@ -23,6 +23,7 @@
   },
   {
     "id": "scrap",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str_sp": "scrap metal" },
@@ -91,6 +92,7 @@
   },
   {
     "id": "bismuth",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str_sp": "bismuth" },
@@ -105,6 +107,7 @@
   },
   {
     "id": "gold_small",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str_sp": "gold" },
@@ -120,6 +123,7 @@
   },
   {
     "id": "platinum_small",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str_sp": "platinum" },
@@ -135,6 +139,7 @@
   },
   {
     "id": "zinc_metal",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str_sp": "zinc" },
@@ -166,6 +171,7 @@
   },
   {
     "id": "lead",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str_sp": "lead" },
@@ -180,6 +186,7 @@
   },
   {
     "id": "magnesium",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str_sp": "magnesium powder" },
@@ -194,6 +201,7 @@
   },
   {
     "id": "silver_small",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str_sp": "silver" },
@@ -210,6 +218,7 @@
   },
   {
     "id": "sheet_metal_small",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "small mild steel sheet" },
@@ -261,6 +270,7 @@
   },
   {
     "id": "steel_chunk",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "chunk of steel", "str_pl": "chunks of steel" },
@@ -280,6 +290,7 @@
   },
   {
     "id": "steel_lump",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "lump of steel", "str_pl": "lumps of steel" },
@@ -390,6 +401,7 @@
   {
     "type": "ITEM",
     "id": "tin",
+    "stackable": true,
     "category": "spare_parts",
     "price": "4 cent",
     "price_postapoc": "1 cent",
@@ -404,6 +416,7 @@
   {
     "type": "ITEM",
     "id": "solder_wire",
+    "stackable": true,
     "category": "spare_parts",
     "price": "20 cent",
     "price_postapoc": "1 cent",
@@ -421,6 +434,7 @@
   {
     "type": "ITEM",
     "id": "copper_rod",
+    "stackable": true,
     "category": "spare_parts",
     "price": "20 USD",
     "price_postapoc": "20 cent",
@@ -506,6 +520,7 @@
   },
   {
     "id": "1l_aluminum",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "1L aluminum ingot" },
@@ -520,6 +535,7 @@
   },
   {
     "id": "5l_aluminum",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L aluminum ingot" },
@@ -534,6 +550,7 @@
   },
   {
     "id": "10l_aluminum",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L aluminum ingot" },
@@ -548,6 +565,7 @@
   },
   {
     "id": "1l_brass",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "1L brass ingot" },
@@ -562,6 +580,7 @@
   },
   {
     "id": "5l_brass",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L brass ingot" },
@@ -576,6 +595,7 @@
   },
   {
     "id": "10l_brass",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L brass ingot" },
@@ -590,6 +610,7 @@
   },
   {
     "id": "1l_bronze",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "1L bronze ingot" },
@@ -604,6 +625,7 @@
   },
   {
     "id": "5l_bronze",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L bronze ingot" },
@@ -618,6 +640,7 @@
   },
   {
     "id": "10l_bronze",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L bronze ingot" },
@@ -632,6 +655,7 @@
   },
   {
     "id": "1l_copper",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "1L copper ingot" },
@@ -646,6 +670,7 @@
   },
   {
     "id": "5l_copper",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L copper ingot" },
@@ -660,6 +685,7 @@
   },
   {
     "id": "10l_copper",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L copper ingot" },
@@ -674,6 +700,7 @@
   },
   {
     "id": "10l_tin",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L tin ingot" },
@@ -688,6 +715,7 @@
   },
   {
     "id": "5l_tin",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L tin ingot" },
@@ -716,6 +744,7 @@
   },
   {
     "id": "10l_zinc",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L zinc ingot" },
@@ -730,6 +759,7 @@
   },
   {
     "id": "5l_zinc",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L zinc ingot" },
@@ -744,6 +774,7 @@
   },
   {
     "id": "1l_zinc",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "1L zinc ingot" },
@@ -773,6 +804,7 @@
   },
   {
     "id": "5l_gold",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L gold ingot" },
@@ -787,6 +819,7 @@
   },
   {
     "id": "10l_gold",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L gold ingot" },
@@ -801,6 +834,7 @@
   },
   {
     "id": "5l_iron",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L cast iron ingot" },
@@ -815,6 +849,7 @@
   },
   {
     "id": "10l_iron",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L cast iron ingot" },
@@ -843,6 +878,7 @@
   },
   {
     "id": "5l_lead",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L lead ingot" },
@@ -857,6 +893,7 @@
   },
   {
     "id": "10l_lead",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L lead ingot" },
@@ -886,6 +923,7 @@
   },
   {
     "id": "5l_platinum",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L platinum ingot" },
@@ -901,6 +939,7 @@
   },
   {
     "id": "10l_platinum",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L platinum ingot" },
@@ -931,6 +970,7 @@
   },
   {
     "id": "5l_silver",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L silver ingot" },
@@ -946,6 +986,7 @@
   },
   {
     "id": "10l_silver",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L silver ingot" },
@@ -961,6 +1002,7 @@
   },
   {
     "id": "5l_steel",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "5 L steel ingot" },
@@ -976,6 +1018,7 @@
   },
   {
     "id": "10l_steel",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "10 L steel ingot" },
@@ -1069,6 +1112,7 @@
   },
   {
     "id": "slag",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "price": "0 cent",

@@ -71,6 +71,7 @@
   },
   {
     "id": "incendiary",
+    "stackable": true,
     "type": "ITEM",
     "category": "chems",
     "name": { "str_sp": "incendiary" },
@@ -137,6 +138,7 @@
   },
   {
     "id": "fuse",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str_sp": "fuse" },
@@ -169,6 +171,7 @@
   },
   {
     "id": "sole_rubber",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "rubber sole" },

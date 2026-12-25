@@ -198,6 +198,7 @@
   {
     "type": "ITEM",
     "id": "aluminum_foil",
+    "stackable": true,
     "category": "spare_parts",
     "price": "6 USD 48 cent",
     "price_postapoc": "10 cent",
@@ -435,6 +436,7 @@
   {
     "type": "ITEM",
     "id": "cable",
+    "stackable": true,
     "category": "spare_parts",
     "price": "96 cent",
     "price_postapoc": "1 cent",
@@ -452,6 +454,7 @@
   {
     "type": "ITEM",
     "id": "copper_wire",
+    "stackable": true,
     "category": "spare_parts",
     "price": "47 cent",
     "price_postapoc": "0 cent",
@@ -489,6 +492,7 @@
   {
     "type": "ITEM",
     "id": "uran_cell",
+    "stackable": true,
     "category": "spare_parts",
     "price": "50 USD",
     "price_postapoc": "10 USD",
@@ -679,6 +683,7 @@
   {
     "type": "ITEM",
     "id": "feather",
+    "stackable": true,
     "category": "spare_parts",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -694,6 +699,7 @@
   {
     "type": "ITEM",
     "id": "down_feather",
+    "stackable": true,
     "category": "spare_parts",
     "price": "0 cent",
     "price_postapoc": "0 cent",
@@ -838,6 +844,7 @@
   {
     "type": "ITEM",
     "id": "oxy_powder",
+    "stackable": true,
     "category": "chems",
     "price": "30 USD",
     "price_postapoc": "4 cent",
@@ -855,6 +862,7 @@
   {
     "type": "ITEM",
     "id": "lye_powder",
+    "stackable": true,
     "category": "chems",
     "price": "30 USD",
     "price_postapoc": "2 cent",
@@ -869,6 +877,7 @@
   {
     "type": "ITEM",
     "id": "shotgun_primer",
+    "stackable": true,
     "category": "spare_parts",
     "price": "30 USD",
     "price_postapoc": "10 cent",
@@ -885,6 +894,7 @@
   {
     "type": "ITEM",
     "id": "smpistol_primer",
+    "stackable": true,
     "category": "spare_parts",
     "price": "40 USD",
     "price_postapoc": "5 cent",
@@ -901,6 +911,7 @@
   {
     "type": "ITEM",
     "id": "lgpistol_primer",
+    "stackable": true,
     "category": "spare_parts",
     "price": "60 USD",
     "price_postapoc": "10 cent",
@@ -917,6 +928,7 @@
   {
     "type": "ITEM",
     "id": "smrifle_primer",
+    "stackable": true,
     "category": "spare_parts",
     "price": "60 USD",
     "price_postapoc": "5 cent",
@@ -933,6 +945,7 @@
   {
     "type": "ITEM",
     "id": "lgrifle_primer",
+    "stackable": true,
     "category": "spare_parts",
     "price": "80 USD",
     "price_postapoc": "10 cent",
@@ -949,6 +962,7 @@
   {
     "type": "ITEM",
     "id": "spent_shotgun_primer",
+    "stackable": true,
     "category": "spare_parts",
     "price": "0 USD",
     "price_postapoc": "0 USD",
@@ -963,6 +977,7 @@
   {
     "type": "ITEM",
     "id": "spent_smpistol_primer",
+    "stackable": true,
     "category": "spare_parts",
     "price": "0 USD",
     "price_postapoc": "0 USD",
@@ -977,6 +992,7 @@
   {
     "type": "ITEM",
     "id": "spent_lgpistol_primer",
+    "stackable": true,
     "category": "spare_parts",
     "price": "0 USD",
     "price_postapoc": "0 USD",
@@ -991,6 +1007,7 @@
   {
     "type": "ITEM",
     "id": "spent_smrifle_primer",
+    "stackable": true,
     "category": "spare_parts",
     "price": "0 USD",
     "price_postapoc": "0 USD",
@@ -1005,6 +1022,7 @@
   {
     "type": "ITEM",
     "id": "spent_lgrifle_primer",
+    "stackable": true,
     "category": "spare_parts",
     "price": "0 USD",
     "price_postapoc": "0 USD",
@@ -1019,6 +1037,7 @@
   {
     "type": "ITEM",
     "id": "rubber_slug",
+    "stackable": true,
     "category": "spare_parts",
     "price": "10 USD",
     "price_postapoc": "2 USD 50 cent",
@@ -1033,6 +1052,7 @@
   {
     "type": "ITEM",
     "id": "chunk_rubber",
+    "stackable": true,
     "category": "spare_parts",
     "price": "75 cent",
     "price_postapoc": "2 cent",
@@ -1048,6 +1068,7 @@
   {
     "type": "ITEM",
     "id": "copper",
+    "stackable": true,
     "category": "spare_parts",
     "price": "7 cent",
     "price_postapoc": "0 cent",
@@ -1063,6 +1084,7 @@
   {
     "type": "ITEM",
     "id": "medical_tape",
+    "stackable": true,
     "category": "spare_parts",
     "price": "20 USD",
     "price_postapoc": "1 USD",
@@ -1393,6 +1415,7 @@
   {
     "type": "ITEM",
     "id": "lamellae_lc",
+    "stackable": true,
     "category": "spare_parts",
     "name": { "str": "mild steel lamella", "str_pl": "mild steel lamellae" },
     "description": "A pile of small 3 cm by 6 cm steel rectangles with a pattern of holes drilled into it.  For use in creating or repairing lamellar armor.",
@@ -1409,6 +1432,7 @@
   {
     "type": "ITEM",
     "id": "lamellae_ch",
+    "stackable": true,
     "category": "spare_parts",
     "name": { "str": "hardened steel lamella", "str_pl": "hardened steel lamellae" },
     "description": "A pile of small 3 cm by 6 cm steel rectangles with a pattern of holes drilled into it, then hardened.  For use in creating or repairing hardened lamellar armor.",
@@ -1425,6 +1449,7 @@
   {
     "type": "ITEM",
     "id": "lc_chain_link",
+    "stackable": true,
     "category": "spare_parts",
     "//": "link weighs 1/3 gram or so, make 425 links per 150 gram wire to account for loss",
     "price": "1 USD 50 cent",

@@ -25,6 +25,7 @@
   },
   {
     "id": "moon_tears_fasteners",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "moon tears fastener" },
@@ -40,6 +41,7 @@
   {
     "type": "ITEM",
     "id": "moon_tear_chain_link",
+    "stackable": true,
     "category": "spare_parts",
     "price": "3 cent",
     "price_postapoc": "1 cent",

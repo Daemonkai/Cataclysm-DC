@@ -1,6 +1,7 @@
 [
   {
     "id": "orichalcum_lump",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "lump of orichalcum", "str_pl": "lumps of orichalcum" },
@@ -18,6 +19,7 @@
   },
   {
     "id": "orichalcum_sliver",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "sliver of orichalcum", "str_pl": "slivers of orichalcum" },
@@ -50,6 +52,7 @@
   },
   {
     "id": "mithril_lump",
+    "stackable": true,
     "type": "ITEM",
     "category": "spare_parts",
     "name": { "str": "lump of mithril", "str_pl": "lumps of mithril" },

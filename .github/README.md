@@ -13,6 +13,8 @@ Windows builds are on the [releases page](https://github.com/Daemonkai/Cataclysm
 <!-- log -->
 | Date | PR | What's back |
 |---|---|---|
+| 2026-12-25 | [#87000](https://github.com/CleverRaven/Cataclysm-DDA/pull/87000) De-charge a bunch of stuff that should never have had charges (and [#87006](https://github.com/CleverRaven/Cataclysm-DDA/pull/87006), [#87008](https://github.com/CleverRaven/Cataclysm-DDA/pull/87008), [#87180](https://github.com/CleverRaven/Cataclysm-DDA/pull/87180), [#87323](https://github.com/CleverRaven/Cataclysm-DDA/pull/87323), [#87332](https://github.com/CleverRaven/Cataclysm-DDA/pull/87332), [#87817](https://github.com/CleverRaven/Cataclysm-DDA/pull/87817)) | Rods, bolts, scrap, metals, chemicals and other small parts count in stacks again, not as thousands of single items that freeze the game and fill up the tile. The new prices and recipes stay. |
+| 2026-12-25 | [#80803](https://github.com/CleverRaven/Cataclysm-DDA/pull/80803) Standardize query_int() | Cancelling an amount prompt really cancels. It used to move everything, or take the full amount at an ATM. |
 | 2026-12-24 | [#88235](https://github.com/CleverRaven/Cataclysm-DDA/pull/88235) Migrate dialogue window to imgui | No more placeholder drawing when whoever you're talking to has no portrait. The new window stays. |
 | 2026-12-23 | [#88949](https://github.com/CleverRaven/Cataclysm-DDA/pull/88949) You kill it; they own it | Loot from things you kill in someone else's territory isn't stolen. |
 | 2026-12-23 | [#87329](https://github.com/CleverRaven/Cataclysm-DDA/pull/87329) Blacklist a whole bunch of recipes in Aftershock | Craft bows, crossbows, clubs, anvils and stone tools in Aftershock. |

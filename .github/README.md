@@ -6,7 +6,7 @@ Currently based on upstream <!-- base -->[c1878b6](https://github.com/CleverRave
 
 ## Download
 
-Windows builds are on the [releases page](https://github.com/Daemonkai/Cataclysm-DC/releases). Unzip into a new folder and run `cataclysm-tiles.exe`. Tilesets and sounds are included.
+Windows builds are on the [releases page](https://github.com/Daemonkai/Cataclysm-DC/releases). Unzip into a new folder and run `cataclysm-dc.exe`. Tilesets and sounds are included.
 
 ## What we threw out
 

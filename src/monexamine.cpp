@@ -939,8 +939,7 @@ bool monexamine::mech_hack( monster &z )
 static int prompt_for_amount( const char *const msg, const int max )
 {
     int amount = max;
-    query_int( amount, true, msg, max );
-    return clamp( amount, 0, max );
+    return query_int( amount, true, msg, max ) ? clamp( amount, 0, max ) : 0;
 }
 
 bool monexamine::pay_bot( monster &z )

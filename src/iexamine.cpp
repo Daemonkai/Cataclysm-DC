@@ -969,8 +969,7 @@ class atm_menu
         //! Prompt for an integral value clamped to [0, max].
         static int prompt_for_amount( const char *const msg, const int max ) {
             int amount = max;
-            query_int( amount, true, msg, max );
-            return clamp( amount, 0, max );
+            return query_int( amount, true, msg, max ) ? clamp( amount, 0, max ) : 0;
         }
 
         //!Get a new cash card. $10.00 fine.
@@ -5261,9 +5260,8 @@ static void reload_furniture( Character &you, const tripoint_bub_ms &examp, bool
     const itype *opt_type = opt.ammo->type;
     const int max_amount = std::min( opt.qty(), max_reload_amount );
     int amount = max_amount;
-    query_int( amount, true, _( "Put how many of the %s into the %s?" ), opt_type->nname( max_amount ),
-               f.name() );
-    if( amount <= 0 || amount > max_amount ) {
+    if( !query_int( amount, true, _( "Put how many of the %s into the %s?" ),
+                    opt_type->nname( max_amount ), f.name() ) || amount <= 0 || amount > max_amount ) {
         return;
     }
 

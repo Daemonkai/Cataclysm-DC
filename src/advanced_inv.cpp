@@ -2337,7 +2337,11 @@ bool advanced_inventory::query_charges( aim_location destarea, const advanced_in
         } else {
             // In test_mode always use max possible
             // TODO: maybe a way to provide a custom amount?
-            test_mode ? amount = possible_max : query_int( amount, false, popupmsg );
+            if( test_mode ) {
+                amount = possible_max;
+            } else if( !query_int( amount, false, popupmsg ) ) {
+                return false;
+            }
         }
         if( amount <= 0 ) {
             return false;

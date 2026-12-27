@@ -86,6 +86,8 @@
     "condition": {
       "and": [
         { "math": [ "dream_counter == 0" ] },
+        { "not": { "u_has_trait": "DREAMER" } },
+        { "not": { "u_has_trait": "EATER" } },
         { "not": { "u_has_trait": "VAMPIRE4" } },
         { "not": { "u_has_trait": "LILIN_TRAITS" } },
         { "not": { "u_has_trait": "IERDE" } },
@@ -167,8 +169,8 @@
     "name": { "str": "Mana gain from dreams", "//~": "NO_I18N" },
     "description": "Your dreaming experiences refill your mana.  Consumed in the mysterious activity of expansion and contraction.",
     "valid_targets": [ "self" ],
-    "min_damage": { "math": [ "(u_spell_level('dream_mana_gain') * 4) * ( lucid_dreaming_proficiency_modifier() )" ] },
-    "max_damage": { "math": [ "(u_spell_level('dream_mana_gain') * 7) * ( lucid_dreaming_proficiency_modifier() )" ] },
+    "min_damage": { "math": [ "(max(eater_level(1), dreamer_level(1)) * 4) * ( lucid_dreaming_proficiency_modifier() )" ] },
+    "max_damage": { "math": [ "(max(eater_level(1), dreamer_level(1)) * 7) * ( lucid_dreaming_proficiency_modifier() )" ] },
     "max_level": { "math": [ "max(eater_level(1), dreamer_level(1))" ] },
     "effect": "recover_energy",
     "effect_str": "MANA",
@@ -176,7 +178,7 @@
     "skill": "deduction",
     "base_casting_time": 0,
     "base_energy_cost": 0,
-    "flags": [ "SILENT", "NO_LEGS", "NO_HANDS", "NO_EXPLOSION_SFX" ]
+    "flags": [ "SILENT", "NO_LEGS", "NO_HANDS", "NO_EXPLOSION_SFX", "RANDOM_DAMAGE" ]
   },
   {
     "id": "nightmare_mana_gain",
@@ -184,8 +186,8 @@
     "name": { "str": "Mana gain from nightmares", "//~": "NO_I18N" },
     "description": "Your dreaming experiences refill your mana.  Like overused mirrors unsilvering.",
     "valid_targets": [ "self" ],
-    "min_damage": { "math": [ "(u_spell_level('dream_mana_gain') * 2) * ( lucid_dreaming_proficiency_modifier() )" ] },
-    "max_damage": { "math": [ "(u_spell_level('dream_mana_gain') * 5) * ( lucid_dreaming_proficiency_modifier() )" ] },
+    "min_damage": { "math": [ "(max(eater_level(1), dreamer_level(1)) * 2) * ( lucid_dreaming_proficiency_modifier() )" ] },
+    "max_damage": { "math": [ "(max(eater_level(1), dreamer_level(1)) * 5) * ( lucid_dreaming_proficiency_modifier() )" ] },
     "effect": "recover_energy",
     "effect_str": "MANA",
     "max_level": { "math": [ "max(max(eater_level(1), dreamer_level(1)))" ] },
@@ -193,7 +195,7 @@
     "skill": "deduction",
     "base_casting_time": 0,
     "base_energy_cost": 0,
-    "flags": [ "SILENT", "NO_LEGS", "NO_HANDS", "NO_EXPLOSION_SFX" ]
+    "flags": [ "SILENT", "NO_LEGS", "NO_HANDS", "NO_EXPLOSION_SFX", "RANDOM_DAMAGE" ]
   },
   {
     "type": "effect_on_condition",
